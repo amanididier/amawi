@@ -214,7 +214,7 @@ export function Approach() {
 }
 
 export function Journey() {
-  const m = [["Founded", "Amawi established as a Rwandan technology company."], ["Registered", "Registration under the Rwanda Development Board (RDB)."], ["Building", "Development of Astala."], ["Building", "Development of Ikayi Yange."], ["Now", "Beginning direct engagement with businesses and potential partners."]];
+  const m: [string, string][] = [["Founded", "Amawi established as a Rwandan technology company."], ["Registered", "Registration under the Rwanda Development Board (RDB)."], ["Building", "Development of Astala."], ["Building", "Development of Ikayi Yange."], ["Now", "Beginning direct engagement with businesses and potential partners."]];
   return (
     <section className="py-28 sm:py-40">
       <div className={`${wrap} grid gap-16 lg:grid-cols-[1fr_1.2fr]`}>
