@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Single-page site: all sections live in src/components/amawi/ and render from src/routes/index.tsx; why: the brief requires one continuous scrolling page.
+- Contact form posts to FormSubmit's AJAX endpoint from the browser; why: delivers to the team inbox with no backend or keys.

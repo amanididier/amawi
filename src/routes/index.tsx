@@ -1,23 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Nav, Hero, About, Philosophy, Products, Approach, Journey, Contact, Footer } from "@/components/amawi/Sections";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Amawi | We Believe in the Unrealities" },
+      { name: "description", content: "Amawi is a Rwandan technology company in Gikondo, Kigali, imagining and building innovative software products like Astala and Ikayi Yange." },
+      { property: "og:title", content: "Amawi | We Believe in the Unrealities" },
+      { property: "og:description", content: "Built in Rwanda. Imagining beyond. Discover Astala and Ikayi Yange." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="font-sans text-foreground antialiased">
+      <Nav />
+      <main><Hero /><About /><Philosophy /><Products /><Approach /><Journey /><Contact /></main>
+      <Footer />
     </div>
   );
 }
