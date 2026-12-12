@@ -31,3 +31,6 @@ use the editor.
 
 - Single-page site: all sections live in src/components/amawi/ and render from src/routes/index.tsx; why: the brief requires one continuous scrolling page.
 - Contact form posts to FormSubmit's AJAX endpoint from the browser; why: delivers to the team inbox with no backend or keys.
+
+- Scope the light/dark palette to the single-page site and persist only the theme preference in browser storage; why: SSR remains deterministic and theme switching needs no service.
+- Use small CDN-backed logo and grain assets, lazy-loaded product imagery, and transform-based reveals; why: preserve visual motion without loading the former large scenic images.
