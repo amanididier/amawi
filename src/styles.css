@@ -122,8 +122,9 @@
 .site-header { position: absolute; inset: 0 0 auto; z-index: 50; border-bottom: 1px solid var(--border); }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 600; }
 .brand img { width: 36px; height: 25px; object-fit: contain; }
-.logo-image { filter: invert(1); }
-.dark .logo-image { filter: none; }
+.amawi-site:not(.dark) .logo-image-dark { display: none; }
+.amawi-site.dark .logo-image-light { display: none; }
+.logo-image { display: block; }
 .nav-link { font-size: 13px; color: var(--muted-foreground); transition: color .2s; }
 .nav-link:hover, .text-link:hover { color: var(--foreground); }
 .mobile-nav { padding-block: 20px; display: grid; gap: 18px; background: var(--background); }
