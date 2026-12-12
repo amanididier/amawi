@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Scan, Layers, Code2 } from "lucide-react";
-import logo from "@/assets/amawi-logo-complete.png.asset.json";
 import { Button } from "@/components/ui/button";
 import { Reveal, Eyebrow, EMAIL, PHONE, TEL, WHATSAPP } from "./Reveal";
 import { AstalaMockup, IkayiMockup } from "./Mockups";
@@ -10,7 +9,7 @@ import { ContactForm } from "./ContactForm";
 const NAV = [["Company", "#about"], ["Products", "#products"], ["Approach", "#approach"]] as const;
 const wrap = "page-wrap";
 export function Logo() {
-  return <a href="#top" className="brand" aria-label="Amawi home"><img src={logo.url} alt="" width="690" height="434" className="logo-image" /><span>amawi</span></a>;
+  return <a href="#top" className="brand" aria-label="Amawi home"><img src="/brand/amawi-logo-light-mode.png" alt="" width="690" height="434" className="logo-image logo-image-light" /><img src="/brand/amawi-logo-dark-mode.png" alt="" width="690" height="434" className="logo-image logo-image-dark" /><span>amawi</span></a>;
 }
 export function Nav() {
   const [open, setOpen] = useState(false);
@@ -23,7 +22,7 @@ export function Hero() {
   const rotate = useTransform(scrollY, [0, 700], [0, reduce ? 0 : -8]);
   return <section id="top" className="hero-section"><div className={`${wrap} hero-inner`}>
     <Reveal className="hero-kicker"><Eyebrow>INDEPENDENT THINKING. REAL-WORLD TECHNOLOGY.</Eyebrow></Reveal>
-    <motion.div className="hero-symbol" style={{ y, rotate }} aria-hidden="true"><img className="logo-image" src={logo.url} width="690" height="434" alt="" fetchPriority="high" /><span className="symbol-rule rule-left" /><span className="symbol-rule rule-right" /></motion.div>
+    <motion.div className="hero-symbol" style={{ y, rotate }} aria-hidden="true"><img className="logo-image logo-image-light" src="/brand/amawi-logo-light-mode.png" width="690" height="434" alt="" fetchPriority="high" /><img className="logo-image logo-image-dark" src="/brand/amawi-logo-dark-mode.png" width="690" height="434" alt="" fetchPriority="high" /><span className="symbol-rule rule-left" /><span className="symbol-rule rule-right" /></motion.div>
     <Reveal delay={0.08}><h1 className="hero-title">Amawi<span className="text-muted-foreground">.</span></h1></Reveal>
     <Reveal delay={0.14}><p className="hero-statement">We build what’s next.</p><p className="hero-description">Imagined in Rwanda. Made for the world.</p></Reveal>
     <Reveal delay={0.2} className="hero-actions"><Button asChild className="rounded-sm"><a href="#products">Explore our products <ArrowUpRight /></a></Button><a href="#about" className="text-link">Meet Amawi <ArrowUpRight size={16} /></a></Reveal>
