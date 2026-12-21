@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Scan, Layers, Code2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -35,6 +35,12 @@ export function About() {
 export function Philosophy() {
   const sectionRef = useRef<HTMLElement>(null);
   const [showDreams, setShowDreams] = useState(false);
+  useEffect(() => {
+    ["/boy-asset.png", "/girl-asset.png"].forEach((src) => {
+      const image = new Image();
+      image.src = src;
+    });
+  }, []);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   useMotionValueEvent(scrollYProgress, "change", (progress) => setShowDreams(progress >= 0.48));
 
@@ -49,7 +55,7 @@ export function Philosophy() {
             <Reveal y={12} delay={0.02} duration={0.38}><p>What doesn’t exist yet is where we begin.</p></Reveal>
           </div>
           <motion.div className="philosophy-portrait" key={showDreams ? "girl" : "boy"} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.32, ease: "easeOut" }}>
-            <img src={showDreams ? "/girl-asset.jpeg" : "/boy-asset.jpeg"} alt={showDreams ? "A young woman representing dreams and possibility" : "A young man representing imagination and unrealised possibilities"} />
+            <img src={showDreams ? "/girl-asset.png" : "/boy-asset.png"} decoding="async" fetchPriority="high" alt={showDreams ? "A young woman representing dreams and possibility" : "A young man representing imagination and unrealised possibilities"} />
           </motion.div>
         </div>
       </div>
