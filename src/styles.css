@@ -191,3 +191,39 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 }
 @media (max-width: 640px) and (max-height: 600px) { .hero-inner { min-height: 475px; padding-top: 88px; }.hero-symbol { width: 128px; height: 80px; margin-top: 23px; margin-bottom: 8px; }.hero-title { font-size: 64px; }.hero-statement { font-size: 20px; }.hero-actions { margin-top: 20px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }.product-item:hover .product-preview { transform: none; } }
+
+
+/* Amawi hero refresh — photographic, full-bleed and deliberately minimal. */
+.amawi-site { font-family: "Plus Jakarta Sans", Arial, sans-serif; }
+.hero-section {
+  position: relative; min-height: 100svh; display: flex; align-items: center; justify-content: center;
+  overflow: hidden; isolation: isolate; border: 0; color: #fff;
+  background-image: linear-gradient(180deg, rgba(8,34,55,.12) 0%, rgba(8,34,55,.04) 48%, rgba(8,34,55,.12) 100%), url("/amawi-hero-bg.jpeg");
+  background-position: center center; background-size: cover; background-repeat: no-repeat;
+}
+.hero-inner {
+  z-index: 1; width: min(100% - 48px, 1440px); min-height: 100svh; padding: 104px 0 56px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+}
+.hero-title { margin: 0; color: #fff; font-size: clamp(5.5rem, 15vw, 14.5rem); line-height: .92; letter-spacing: -.085em; font-weight: 800; }
+.hero-period { color: #c5f500; }
+.hero-statement { margin-top: 42px; color: #fff; font-size: clamp(1rem, 1.65vw, 1.5rem); line-height: 1.4; font-weight: 700; letter-spacing: -.035em; }
+.site-header { position: absolute; inset: 0 0 auto; z-index: 50; color: #fff; border-bottom: 1px solid rgba(255,255,255,.28); background: transparent; }
+.site-header > nav { height: 80px; }
+.site-header .brand, .site-header .nav-link { color: #fff; }
+.site-header .brand { font-weight: 750; letter-spacing: -.035em; }
+.site-header .brand .logo-image { filter: brightness(0) invert(1); }
+.site-header .nav-link { font-size: 14px; font-weight: 500; }
+.site-header .nav-link:hover { color: rgba(255,255,255,.72); }
+.site-header a[href="#contact"] { min-height: 42px; padding: 0 18px; color: #111; background: #fff; border: 0; font-weight: 700; }
+.site-header a[href="#contact"]:hover { background: rgba(255,255,255,.88); }
+.site-header button { color: #fff; }
+.mobile-nav { background: rgba(12,35,52,.94); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(16px); }
+.mobile-nav a { color: #fff; }
+@media (max-width: 640px) {
+  .site-header > nav { height: 68px; }
+  .hero-inner { width: calc(100% - 32px); min-height: 100svh; padding: 88px 0 40px; }
+  .hero-title { font-size: clamp(4.4rem, 18vw, 7.5rem); letter-spacing: -.085em; }
+  .hero-statement { margin-top: 25px; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-section { background-attachment: scroll; } }
