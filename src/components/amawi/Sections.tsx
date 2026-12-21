@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Scan, Layers, Code2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, EMAIL, PHONE, TEL, WHATSAPP } from "./Reveal";
@@ -32,7 +33,28 @@ export function About() {
   return <section id="about" className="section-shell about-section"><div className={wrap}><div className="section-heading-grid"><Reveal><h2>Our Purpose &amp;<br />Company Vision</h2></Reveal><Reveal delay={0.12}><p className="section-description">We’re a technology company in Kigali, turning bold ideas into thoughtful software. Built around people. Driven by possibility.</p><p className="small-note">REGISTERED IN RWANDA · RDB</p></Reveal></div><div className="principle-row">{[["01", "Question the ordinary."], ["02", "Make it meaningful."], ["03", "Build together."]].map(([n, title], i) => <Reveal key={n} delay={i * .08}><span className="text-xs text-muted-foreground">{n}</span><h3>{title}</h3><ArrowUpRight size={19} /></Reveal>)}</div></div></section>;
 }
 export function Philosophy() {
-  return <section className="philosophy-section"><div className={wrap}><Reveal><h2>We believe in<br />the <span className="outline-word">unrealities.</span></h2></Reveal><Reveal><p>What doesn’t exist yet is where we begin.</p></Reveal><span className="philosophy-index" aria-hidden="true">↗</span></div></section>;
+  const sectionRef = useRef<HTMLElement>(null);
+  const [showDreams, setShowDreams] = useState(false);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
+  useMotionValueEvent(scrollYProgress, "change", (progress) => setShowDreams(progress >= 0.48));
+
+  return (
+    <section ref={sectionRef} className="philosophy-section philosophy-scroll-section">
+      <div className="philosophy-sticky">
+        <div className={`${wrap} philosophy-layout`}>
+          <div className="philosophy-copy">
+            <Reveal y={18}>
+              <h2>We believe in<br /><span className="outline-word" key={showDreams ? "dreams" : "unrealities"}>{showDreams ? "your dreams." : "the unrealities."}</span></h2>
+            </Reveal>
+            <Reveal y={12} delay={0.04}><p>What doesn’t exist yet is where we begin.</p></Reveal>
+          </div>
+          <motion.div className="philosophy-portrait" key={showDreams ? "girl" : "boy"} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.32, ease: "easeOut" }}>
+            <img src={showDreams ? "/girl-asset.jpeg" : "/boy-asset.jpeg"} alt={showDreams ? "A young woman representing dreams and possibility" : "A young man representing imagination and unrealised possibilities"} />
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
 }
 export function Products() {
   return <section id="products" className="section-shell"><div className={wrap}><div className="section-heading-grid"><Reveal><h2>Ideas, taking shape.</h2></Reveal><Reveal><p className="section-description">Two products. Real problems.<br />A different way forward.</p></Reveal></div><div className="product-grid">
