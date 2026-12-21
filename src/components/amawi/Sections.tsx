@@ -29,7 +29,7 @@ export function Hero() {
   );
 }
 export function About() {
-  return <section id="about" className="section-shell about-section"><div className={wrap}><div className="section-heading-grid"><Reveal><h2>Our Purpose &amp;<br />Company Vision</h2></Reveal><Reveal delay={0.12}><p className="section-description">We’re a technology company in Kigali, turning bold ideas into thoughtful software. Built around people. Driven by possibility.</p><p className="small-note">REGISTERED IN RWANDA · RDB</p></Reveal></div><div className="principle-row">{[["01", "Question the ordinary."], ["02", "Make it meaningful."], ["03", "Build together."]].map(([n, title], i) => <Reveal key={n} delay={i * .08}><span className="text-xs text-muted-foreground">{n}</span><h3>{title}</h3><ArrowUpRight size={19} /></Reveal>)}</div></div></section>;
+  return <section id="about" className="section-shell about-section"><div className={wrap}><div className="section-heading-grid"><Reveal><h2>Our Purpose &amp;<br />Company Vision</h2></Reveal><Reveal delay={0.12}><p className="section-description">We’re a technology company in Kigali, turning bold ideas into thoughtful software. Built around people. Driven by possibility.</p><p className="small-note">REGISTERED IN RWANDA · RDB</p></Reveal></div><div className="principle-row">{[["01", "Question the ordinary."], ["02", "Make it meaningful."], ["03", "Build together."]].map(([n, title], i) => <Reveal key={n} delay={i * .08}><span className="text-xs text-muted-foreground">{n}</span><h3>{title}</h3><ArrowUpRight className="principle-arrow" size={19} /></Reveal>)}</div></div></section>;
 }
 export function Philosophy() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -59,7 +59,6 @@ export function Philosophy() {
             <Reveal y={18} duration={0.38}>
               <h2>We believe in<br /><span className={`outline-word ${showDreams ? "dream-word" : `unreality-word${unrealitiesStarted ? " unreality-started" : ""}`}`} key={showDreams ? "dreams" : "unrealities"} aria-label={showDreams ? "your dreams." : "the unrealities."}>{showDreams ? Array.from("your dreams.").map((letter, index) => <span className={hasEntered ? "manifesto-letter" : undefined} aria-hidden="true" key={`${letter}-${index}`} style={hasEntered ? { animationDelay: `${index * 38}ms` } : undefined}>{letter === " " ? "\u00A0" : letter}</span>) : <><span className="typewriter-measure" aria-hidden="true">the unrealities.</span><span className={`typewriter-text${unrealitiesStarted ? " is-started" : ""}`} aria-hidden="true">the unrealities.</span></>}</span></h2>
             </Reveal>
-            <Reveal y={12} delay={0.02} duration={0.38}><p>What doesn’t exist yet is where we begin.</p></Reveal>
           </div>
           <motion.div className={`philosophy-portrait ${showDreams ? "dream-portrait" : "boy-portrait"}`} key={showDreams ? "girl" : "boy"} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.32, ease: "easeOut" }}>
             <img src={showDreams ? "/girl-asset.png" : "/boy-asset.png"} decoding="async" fetchPriority="high" alt={showDreams ? "A young woman representing dreams and possibility" : "A young man representing imagination and unrealised possibilities"} />
@@ -93,7 +92,6 @@ export function Contact() {
       <div className="contact-card-content">
         <Reveal><h2>Great things<br />start with<br /><span className="text-muted-foreground">a conversation.</span></h2></Reveal>
         <Reveal delay={.1}>
-          <p className="contact-intro">An idea. A partnership. A new possibility.</p>
           <div className="contact-links">{info.map(([Icon, text, href]) => <a key={href} href={href} target={href.startsWith("https") ? "_blank" : undefined} rel="noreferrer"><Icon size={16} /><span>{text}</span><ArrowUpRight size={14} /></a>)}<p><MapPin size={16} />Gikondo, Kigali, Rwanda</p></div>
         </Reveal>
       </div>
