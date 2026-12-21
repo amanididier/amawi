@@ -87,7 +87,18 @@ export function Journey() {
 }
 export function Contact() {
   const info = [[Mail, EMAIL, `mailto:${EMAIL}`], [Phone, PHONE, TEL], [MessageCircle, "WhatsApp", WHATSAPP]] as const;
-  return <section id="contact" className="section-shell contact-section"><div className={wrap}><div className="contact-grid contact-single"><div><Reveal><h2>Great things<br />start with<br /><span className="text-muted-foreground">a conversation.</span></h2></Reveal><Reveal delay={.1}><p className="mt-6 text-muted-foreground">An idea. A partnership. A new possibility.</p><div className="contact-links">{info.map(([Icon, text, href]) => <a key={href} href={href} target={href.startsWith("https") ? "_blank" : undefined} rel="noreferrer"><Icon size={16} /><span>{text}</span><ArrowUpRight size={14} /></a>)}<p><MapPin size={16} />Gikondo, Kigali, Rwanda</p></div></Reveal></div></div></div></section>;
+  return <section id="contact" className="section-shell contact-section"><div className={wrap}>
+    <div className="contact-card">
+      <div className="contact-card-image"><img src="/contact-asset.png" alt="Amawi contact" loading="lazy" /></div>
+      <div className="contact-card-content">
+        <Reveal><h2>Great things<br />start with<br /><span className="text-muted-foreground">a conversation.</span></h2></Reveal>
+        <Reveal delay={.1}>
+          <p className="contact-intro">An idea. A partnership. A new possibility.</p>
+          <div className="contact-links">{info.map(([Icon, text, href]) => <a key={href} href={href} target={href.startsWith("https") ? "_blank" : undefined} rel="noreferrer"><Icon size={16} /><span>{text}</span><ArrowUpRight size={14} /></a>)}<p><MapPin size={16} />Gikondo, Kigali, Rwanda</p></div>
+        </Reveal>
+      </div>
+    </div>
+  </div></section>;
 }
 export function Footer() {
   return <footer className="site-footer"><div className={`${wrap} footer-top`}><Logo /><p>We believe in the unrealities.</p><a href="#top" className="text-link">Back to top <ArrowUpRight size={16} /></a></div><div className={`${wrap} footer-bottom`}><span>© 2026 Amawi</span><span>IMAGINED IN RWANDA.</span></div></footer>;
