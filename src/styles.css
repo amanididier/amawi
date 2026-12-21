@@ -799,3 +799,7 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
     aspect-ratio: 1.2 / 1;
   }
 }
+
+
+/* Contact-only layout while the section is being redesigned. */
+.contact-grid.contact-single { grid-template-columns: minmax(0, 1fr); max-width: 760px; }
