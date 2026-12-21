@@ -19,7 +19,7 @@ export function Hero() {
     <section id="top" className="hero-section">
       <div className="page-wrap hero-inner">
         <Reveal>
-          <h1 className="hero-title">Amawi<span className="hero-period">.</span></h1>
+          <h1 className="hero-title" aria-label="Amawi"><span className="hero-word">Amawi</span><span className="hero-period" aria-hidden="true" /></h1>
         </Reveal>
         <Reveal delay={0.12}>
           <p className="hero-statement">We bring your dreams to Earth.</p>
