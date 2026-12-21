@@ -746,7 +746,7 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 .amamara-stage .amamara-artwork-headline {
   position: absolute;
   z-index: 2;
-  top: clamp(34px, 4.2vw, 44px);
+  top: clamp(46px, 5.2vw, 56px);
   left: 0;
   right: 0;
   padding-inline: 18px;
@@ -769,7 +769,7 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 }
 @media (max-width: 640px) {
   .amamara-stage .amamara-artwork-headline {
-    top: 28px;
+    top: 40px;
     font-size: clamp(19px, 5.5vw, 25px);
   }
   .amamara-stage .product-image {
@@ -790,8 +790,9 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   height: auto;
   background: #fff;
 }
+/* Test the Amamara artwork on Amawi's signature lime. */
 .products-section .amamara-stage {
-  background: #fff;
+  background: #C5F500;
 }
 @media (max-width: 640px) {
   .products-section .product-feature-card .product-stage {
