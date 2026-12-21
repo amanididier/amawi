@@ -906,3 +906,18 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
     padding-inline: 22px;
   }
 }
+
+/* Keep the principle arrows clearly anchored in each card's top-right corner. */
+.principle-row .principle-arrow {
+  position: absolute;
+  top: 25px;
+  right: 20px;
+  width: 19px;
+  height: 19px;
+  color: var(--muted-foreground);
+  transition: transform .2s ease, color .2s ease;
+}
+.principle-row > div:hover .principle-arrow {
+  color: var(--foreground);
+  transform: translate(2px, -2px);
+}
