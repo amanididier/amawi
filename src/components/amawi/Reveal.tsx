@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 
-export function Reveal({ children, delay = 0, className, y = 36 }: { children: ReactNode; delay?: number; className?: string; y?: number }) {
+export function Reveal({ children, delay = 0, className, y = 36, duration = 0.7 }: { children: ReactNode; delay?: number; className?: string; y?: number; duration?: number }) {
   const reduce = useReducedMotion();
   return (
     <motion.div
@@ -9,7 +9,7 @@ export function Reveal({ children, delay = 0, className, y = 36 }: { children: R
       initial={reduce ? false : { opacity: 0.2, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-30px" }}
-      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
