@@ -75,7 +75,7 @@ export function Products() {
     <Reveal><h2 className="products-heading">Our products</h2></Reveal>
     <div className="product-grid">
       <Reveal><article className="product-item product-feature-card"><div className="product-stage ikayi-stage"><img className="product-image" src="/ikayi-asset.png" alt="Ikayi Yange product preview" loading="lazy" /></div><div className="product-info"><div><h3>Ikayi Yange</h3></div></div><p>A simple way to keep track of your money, payments and what you owe.</p></article></Reveal>
-      <Reveal delay={.12}><article className="product-item product-feature-card"><div className="product-stage amamara-stage"><img className="product-image" src="/amamara-asset.png" alt="Amamara marketing product preview" loading="lazy" /></div><div className="product-info"><div><h3>Amamara</h3></div></div><p>Make adverts that attract customers and stay on top of what people say about your business.</p></article></Reveal>
+      <Reveal delay={.12}><article className="product-item product-feature-card amamara-product-card"><div className="product-info"><div><h3 className="amamara-title">Amamara</h3></div></div><p className="amamara-subheadline">Ever dreamt of having a personal marketing expert?</p><div className="product-stage amamara-stage"><img className="product-image" src="/amamara-asset.png" alt="Amamara marketing product preview" loading="lazy" /></div></article></Reveal>
     </div>
   </div></section>;
 }
