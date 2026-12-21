@@ -50,7 +50,7 @@ export function Philosophy() {
         <div className={`${wrap} philosophy-layout`}>
           <div className="philosophy-copy">
             <Reveal y={18} duration={0.38}>
-              <h2>We believe in<br /><span className={`outline-word ${showDreams ? "dream-word" : "unreality-word"}`} key={showDreams ? "dreams" : "unrealities"}>{showDreams ? "your dreams." : "the unrealities."}</span></h2>
+              <h2>We believe in<br /><span className={`outline-word ${showDreams ? "dream-word" : "unreality-word"}`} key={showDreams ? "dreams" : "unrealities"} aria-label={showDreams ? "your dreams." : "the unrealities."}>{Array.from(showDreams ? "your dreams." : "the unrealities.").map((letter, index) => <span className="manifesto-letter" aria-hidden="true" key={`${letter}-${index}`} style={{ animationDelay: `${index * 38}ms` }}>{letter === " " ? "\u00A0" : letter}</span>)}</span></h2>
             </Reveal>
             <Reveal y={12} delay={0.02} duration={0.38}><p>What doesn’t exist yet is where we begin.</p></Reveal>
           </div>
