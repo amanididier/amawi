@@ -782,3 +782,32 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   }
 }
 
+/* Keep Amamara's original image-first card proportions; place the red question in the whitespace above it. */
+.amamara-product-card .amamara-subheadline {
+  max-width: 390px;
+  margin: 0 0 14px;
+  color: #d93636;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: clamp(13px, 1.15vw, 15px);
+  font-weight: 500;
+  line-height: 1.55;
+}
+.amamara-product-card .amamara-stage {
+  height: auto;
+  aspect-ratio: 1.22 / 1;
+  margin-top: 0;
+  padding: 0;
+  border-radius: 32px;
+}
+.amamara-product-card .product-info {
+  margin-top: 22px;
+}
+@media (max-width: 900px) {
+  .amamara-product-card .amamara-stage { border-radius: 26px; }
+}
+@media (max-width: 640px) {
+  .amamara-product-card .amamara-subheadline { margin-bottom: 12px; font-size: 13px; }
+  .amamara-product-card .amamara-stage { aspect-ratio: 1.2 / 1; border-radius: 24px; }
+  .amamara-product-card .product-info { margin-top: 18px; }
+}
+
