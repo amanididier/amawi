@@ -395,13 +395,13 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   height: 120%;
   max-width: none;
   object-fit: contain;
-  transform: scale(1.06);
+  transform: translateY(-24px) scale(1.06);
 }
 @media (max-width: 640px) {
   .philosophy-portrait img {
     width: 145%;
     height: 122%;
-    transform: scale(1.04);
+    transform: translateY(-14px) scale(1.04);
   }
 }
 
@@ -412,14 +412,14 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   font-weight: 400;
   letter-spacing: -.035em;
   -webkit-text-stroke: 0;
-  color: var(--foreground);
+  color: var(--amawi-lime);
 }
 .philosophy-copy .unreality-word {
   font-family: "Shrikhand", "Plus Jakarta Sans", serif;
   font-weight: 400;
   letter-spacing: -.045em;
   -webkit-text-stroke: 0;
-  color: var(--foreground);
+  color: var(--amawi-lime);
 }
 @media (max-width: 640px) {
   .philosophy-copy .dream-word,
