@@ -746,7 +746,7 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 .amamara-stage .amamara-artwork-headline {
   position: absolute;
   z-index: 2;
-  top: clamp(18px, 2.8vw, 30px);
+  top: clamp(34px, 4.2vw, 44px);
   left: 0;
   right: 0;
   padding-inline: 18px;
@@ -760,16 +760,23 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   pointer-events: none;
 }
 .amamara-stage .product-image {
+  width: 112%;
+  height: 112%;
+  max-width: none;
   object-fit: contain;
   object-position: center bottom;
-  padding: 66px 10px 8px;
+  padding: 76px 0 4px;
 }
 @media (max-width: 640px) {
   .amamara-stage .amamara-artwork-headline {
-    top: 17px;
+    top: 28px;
     font-size: clamp(19px, 5.5vw, 25px);
   }
-  .amamara-stage .product-image { padding: 58px 8px 6px; }
+  .amamara-stage .product-image {
+    width: 112%;
+    height: 112%;
+    padding: 68px 0 4px;
+  }
 }
 
 
