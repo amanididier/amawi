@@ -71,10 +71,13 @@ export function Philosophy() {
   );
 }
 export function Products() {
-  return <section id="products" className="section-shell"><div className={wrap}><div className="section-heading-grid"><Reveal><h2>Ideas, taking shape.</h2></Reveal><Reveal><p className="section-description">Two products. Real problems.<br />A different way forward.</p></Reveal></div><div className="product-grid">
-    <Reveal><article className="product-item"><div className="product-stage"><AstalaMockup /></div><div className="product-info"><div><span className="product-category">LIVE COMMERCE</span><h3>Astala</h3></div><ArrowUpRight size={28} /></div><p>Discover products live. Connect with sellers. Shop with confidence.</p><span className="development-label">IN DEVELOPMENT</span></article></Reveal>
-    <Reveal delay={.12}><article className="product-item"><div className="product-stage"><IkayiMockup /></div><div className="product-info"><div><span className="product-category">PERSONAL FINANCE</span><h3>Ikayi Yange</h3></div><ArrowUpRight size={28} /></div><p>Know what you owe. Know what you’re owed. Keep life in balance.</p><span className="development-label">IN DEVELOPMENT</span></article></Reveal>
-  </div></div></section>;
+  return <section id="products" className="section-shell products-section"><div className={wrap}>
+    <Reveal><h2 className="products-heading">Our products</h2></Reveal>
+    <div className="product-grid">
+      <Reveal><article className="product-item product-feature-card"><div className="product-stage astala-stage"><AstalaMockup /></div><div className="product-info"><div><span className="product-category">LIVE COMMERCE</span><h3>Astala</h3></div><ArrowUpRight size={28} /></div><p>Discover products live. Connect with sellers. Shop with confidence.</p></article></Reveal>
+      <Reveal delay={.12}><article className="product-item product-feature-card"><div className="product-stage ikayi-stage"><IkayiMockup /></div><div className="product-info"><div><span className="product-category">PERSONAL FINANCE</span><h3>Ikayi Yange</h3></div><ArrowUpRight size={28} /></div><p>Know what you owe. Know what you’re owed. Keep life in balance.</p></article></Reveal>
+    </div>
+  </div></section>;
 }
 export function Approach() {
   const steps = [[Scan, "Discover", "Listen closely. Find what matters."], [Layers, "Imagine", "Challenge assumptions. Shape a better way."], [Code2, "Build", "Design, engineer, refine. Make it real."]] as const;
