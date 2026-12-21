@@ -677,7 +677,7 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   .product-feature-card .product-stage { aspect-ratio: 1.08 / 1; border-radius: 28px; }
   .product-feature-card .product-info { margin-top: 22px; }
   .product-feature-card .product-info h3 { font-size: 2rem; }
-  .product-feature-card .product-feature-card > p { font-size: 13px; }
+  .product-feature-card > p { font-size: 13px; }
   .product-feature-card .finance-preview { width: 76%; height: 90%; border-radius: 24px 24px 0 0; border-width: 6px; }
   .product-feature-card .finance-body { padding: 22px 14px; }
 }
