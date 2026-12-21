@@ -36,6 +36,7 @@ export function Philosophy() {
   const sectionRef = useRef<HTMLElement>(null);
   const [showDreams, setShowDreams] = useState(false);
   const [hasEntered, setHasEntered] = useState(false);
+  const [unrealitiesStarted, setUnrealitiesStarted] = useState(false);
   useEffect(() => {
     ["/boy-asset.png", "/girl-asset.png"].forEach((src) => {
       const image = new Image();
@@ -44,7 +45,10 @@ export function Philosophy() {
   }, []);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    if (progress > 0.03) setHasEntered(true);
+    if (progress > 0.03) {
+      setHasEntered(true);
+      setUnrealitiesStarted(true);
+    }
     setShowDreams(progress >= 0.48);
   });
 
@@ -54,7 +58,7 @@ export function Philosophy() {
         <div className={`${wrap} philosophy-layout`}>
           <div className="philosophy-copy">
             <Reveal y={18} duration={0.38}>
-              <h2>We believe in<br /><span className={`outline-word ${showDreams ? "dream-word" : "unreality-word"}`} key={showDreams ? "dreams" : "unrealities"} aria-label={showDreams ? "your dreams." : "the unrealities."}>{Array.from(showDreams ? "your dreams." : "the unrealities.").map((letter, index) => <span className={hasEntered ? "manifesto-letter" : undefined} aria-hidden="true" key={`${letter}-${index}`} style={hasEntered ? { animationDelay: `${index * 38}ms` } : undefined}>{letter === " " ? "\u00A0" : letter}</span>)}</span></h2>
+              <h2>We believe in<br /><span className={`outline-word ${showDreams ? "dream-word" : "unreality-word"}`} key={showDreams ? "dreams" : "unrealities"} aria-label={showDreams ? "your dreams." : "the unrealities."}>{showDreams ? Array.from("your dreams.").map((letter, index) => <span className={hasEntered ? "manifesto-letter" : undefined} aria-hidden="true" key={`${letter}-${index}`} style={hasEntered ? { animationDelay: `${index * 38}ms` } : undefined}>{letter === " " ? "\u00A0" : letter}</span>) : <><span className="typewriter-measure" aria-hidden="true">the unrealities.</span><span className={`typewriter-text${unrealitiesStarted ? " is-started" : ""}`} aria-hidden="true">the unrealities.</span></>}</span></h2>
             </Reveal>
             <Reveal y={12} delay={0.02} duration={0.38}><p>What doesn’t exist yet is where we begin.</p></Reveal>
           </div>
