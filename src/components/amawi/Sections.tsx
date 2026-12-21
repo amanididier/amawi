@@ -74,8 +74,8 @@ export function Products() {
   return <section id="products" className="section-shell products-section"><div className={wrap}>
     <Reveal><h2 className="products-heading">Our products</h2></Reveal>
     <div className="product-grid">
-      <Reveal><article className="product-item product-feature-card"><div className="product-stage ikayi-stage"><img className="product-image" src="/ikayi-asset.png" alt="Ikayi Yange product preview" loading="lazy" /></div><div className="product-info"><div><span className="product-category">PERSONAL FINANCE</span><h3>Ikayi Yange</h3></div><ArrowUpRight size={28} /></div><p>A simple way to keep track of your money, payments and what you owe.</p></article></Reveal>
-      <Reveal delay={.12}><article className="product-item product-feature-card"><div className="product-stage amamara-stage"><img className="product-image" src="/amamara-asset.png" alt="Amamara marketing product preview" loading="lazy" /></div><div className="product-info"><div><span className="product-category">MARKETING FOR BUSINESSES</span><h3>Amamara</h3></div><ArrowUpRight size={28} /></div><p>Make adverts that attract customers and stay on top of what people say about your business.</p></article></Reveal>
+      <Reveal><article className="product-item product-feature-card"><div className="product-stage ikayi-stage"><img className="product-image" src="/ikayi-asset.png" alt="Ikayi Yange product preview" loading="lazy" /></div><div className="product-info"><div><h3>Ikayi Yange</h3></div></div><p>A simple way to keep track of your money, payments and what you owe.</p></article></Reveal>
+      <Reveal delay={.12}><article className="product-item product-feature-card"><div className="product-stage amamara-stage"><img className="product-image" src="/amamara-asset.png" alt="Amamara marketing product preview" loading="lazy" /></div><div className="product-info"><div><h3>Amamara</h3></div></div><p>Make adverts that attract customers and stay on top of what people say about your business.</p></article></Reveal>
     </div>
   </div></section>;
 }
