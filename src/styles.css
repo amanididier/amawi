@@ -256,3 +256,82 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 /* Restrained Amawi accent for the purpose and vision section. */
 .about-section .section-heading-grid h2 { position: relative; }
 .about-section .section-heading-grid h2::after { content: ""; display: block; width: 42px; height: 4px; margin-top: 22px; background: #c5f500; }
+
+
+/* Amawi brand colour system: monochrome first, lime as a precise signal. */
+:root { --amawi-lime: #C5F500; }
+
+/* Wayfinding: lime identifies section markers and active interaction, not large surfaces. */
+.eyebrow > span { background: var(--amawi-lime); }
+.nav-link { position: relative; }
+.nav-link::after {
+  content: ""; position: absolute; left: 0; right: 100%; bottom: -8px;
+  height: 2px; background: var(--amawi-lime); transition: right .22s ease;
+}
+.nav-link:hover::after, .nav-link:focus-visible::after { right: 0; }
+.site-header a[href="#contact"] {
+  background: var(--amawi-lime); color: #101010; border: 1px solid var(--amawi-lime);
+  transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+.site-header a[href="#contact"]:hover { background: #d6ff24; color: #101010; transform: translateY(-1px); }
+
+/* Purpose section: a single lime rule anchors the headline; content remains monochrome. */
+.about-section .section-heading-grid h2::after {
+  width: 48px; height: 4px; margin-top: 24px; background: var(--amawi-lime);
+}
+.principle-row > div { transition: background-color .2s ease; }
+.principle-row > div:hover { background: color-mix(in srgb, var(--amawi-lime) 5%, transparent); }
+.principle-row > div > span { color: #789500; }
+.amawi-site.dark .principle-row > div > span { color: var(--amawi-lime); }
+.principle-row > div > svg { color: var(--muted-foreground); transition: color .2s ease, transform .2s ease; }
+.principle-row > div:hover > svg { color: #789500; transform: translate(2px, -2px); }
+.amawi-site.dark .principle-row > div:hover > svg { color: var(--amawi-lime); }
+
+/* The manifesto gets one memorable lime word treatment, not a coloured panel. */
+.outline-word { -webkit-text-stroke-color: #789500; }
+.amawi-site.dark .outline-word { -webkit-text-stroke-color: var(--amawi-lime); }
+.philosophy-index { color: color-mix(in srgb, var(--amawi-lime) 28%, var(--border)); }
+
+/* Product cards: category markers, status and hover affordances use lime sparingly. */
+.product-category { display: inline-flex; align-items: center; gap: 8px; }
+.product-category::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--amawi-lime); }
+.product-info > svg { color: var(--muted-foreground); transition: color .2s ease, transform .2s ease; }
+.product-item:hover .product-info > svg { color: #789500; transform: translate(3px, -3px); }
+.amawi-site.dark .product-item:hover .product-info > svg { color: var(--amawi-lime); }
+.development-label { position: relative; padding-left: 20px; }
+.development-label::before {
+  content: ""; position: absolute; left: 8px; top: 50%; width: 5px; height: 5px;
+  border-radius: 50%; background: var(--amawi-lime); transform: translateY(-50%);
+}
+
+/* Process and timeline: lime guides the eye through the sequence. */
+.step-top > svg { color: #789500; }
+.amawi-site.dark .step-top > svg { color: var(--amawi-lime); }
+.step-top > span { color: #789500; }
+.amawi-site.dark .step-top > span { color: var(--amawi-lime); }
+.approach-grid > div { transition: border-color .2s ease; }
+.approach-grid > div:hover { border-top-color: var(--amawi-lime); }
+.journey-line span { position: relative; }
+.journey-line span::before {
+  content: ""; width: 6px; height: 6px; flex: 0 0 6px; border-radius: 50%;
+  background: var(--amawi-lime);
+}
+
+/* Contact: reserve the strongest lime treatment for the primary conversion action. */
+.contact-links a > svg:first-child { color: #789500; }
+.amawi-site.dark .contact-links a > svg:first-child { color: var(--amawi-lime); }
+.contact-links a { transition: color .2s ease; }
+.contact-links a:hover { color: #789500; }
+.amawi-site.dark .contact-links a:hover { color: var(--amawi-lime); }
+.contact-form button[type="submit"] {
+  background: var(--amawi-lime); color: #101010; border: 1px solid var(--amawi-lime);
+}
+.contact-form button[type="submit"]:hover { background: #d6ff24; color: #101010; }
+.contact-form button[type="submit"]:focus-visible,
+.site-header a[href="#contact"]:focus-visible {
+  outline: 2px solid var(--amawi-lime); outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-link::after, .site-header a[href="#contact"], .principle-row > div,
+  .principle-row > div > svg, .product-info > svg, .approach-grid > div { transition: none; }
+}
