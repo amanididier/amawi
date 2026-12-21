@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Scan, Layers, Code2 } from "lucide-react";
+import { ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Scan, Layers, Code2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, Eyebrow, EMAIL, PHONE, TEL, WHATSAPP } from "./Reveal";
 import { AstalaMockup, IkayiMockup } from "./Mockups";
@@ -16,18 +15,18 @@ export function Nav() {
   return <header className="site-header"><nav className={`${wrap} flex h-20 items-center justify-between`} aria-label="Main"><Logo /><div className="hidden items-center gap-8 md:flex">{NAV.map(([name, href]) => <a className="nav-link" key={href} href={href}>{name}</a>)}</div><Button asChild variant="outline" className="hidden rounded-sm md:inline-flex"><a href="#contact">Let’s talk <ArrowUpRight /></a></Button><Button variant="ghost" size="icon" className="md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button></nav>{open && <nav aria-label="Mobile" className="page-wrap mobile-nav">{[...NAV, ["Contact", "#contact"]].map(([name, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{name}</a>)}</nav>}</header>;
 }
 export function Hero() {
-  const reduce = useReducedMotion();
-  const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 700], [0, reduce ? 0 : 90]);
-  const rotate = useTransform(scrollY, [0, 700], [0, reduce ? 0 : -8]);
-  return <section id="top" className="hero-section"><div className={`${wrap} hero-inner`}>
-    <Reveal className="hero-kicker"><Eyebrow>INDEPENDENT THINKING. REAL-WORLD TECHNOLOGY.</Eyebrow></Reveal>
-    <motion.div className="hero-symbol" style={{ y, rotate }} aria-hidden="true"><img className="logo-image logo-image-light" src="/brand/amawi-logo-light-mode.png" width="690" height="434" alt="" fetchPriority="high" /><img className="logo-image logo-image-dark" src="/brand/amawi-logo-dark-mode.png" width="690" height="434" alt="" fetchPriority="high" /><span className="symbol-rule rule-left" /><span className="symbol-rule rule-right" /></motion.div>
-    <Reveal delay={0.08}><h1 className="hero-title">Amawi<span className="text-muted-foreground">.</span></h1></Reveal>
-    <Reveal delay={0.14}><p className="hero-statement">We build what’s next.</p><p className="hero-description">Imagined in Rwanda. Made for the world.</p></Reveal>
-    <Reveal delay={0.2} className="hero-actions"><Button asChild className="rounded-sm"><a href="#products">Explore our products <ArrowUpRight /></a></Button><a href="#about" className="text-link">Meet Amawi <ArrowUpRight size={16} /></a></Reveal>
-    <div className="hero-bottom"><span>KIGALI, RWANDA</span><a href="#about" aria-label="Scroll to company"><ArrowDown size={16} /></a><span>IMAGINATION → IMPACT</span></div>
-  </div></section>;
+  return (
+    <section id="top" className="hero-section">
+      <div className="page-wrap hero-inner">
+        <Reveal>
+          <h1 className="hero-title">Amawi<span className="hero-period">.</span></h1>
+        </Reveal>
+        <Reveal delay={0.12}>
+          <p className="hero-statement">We bring your dreams to Earth.</p>
+        </Reveal>
+      </div>
+    </section>
+  );
 }
 export function About() {
   return <section id="about" className="section-shell"><div className={wrap}><Reveal><Eyebrow>01 / THE COMPANY</Eyebrow></Reveal><div className="section-heading-grid"><Reveal><h2>Small team.<br /><span className="text-muted-foreground">Limitless thinking.</span></h2></Reveal><Reveal delay={0.12}><p className="section-description">We’re a technology company in Kigali, turning bold ideas into thoughtful software. Built around people. Driven by possibility.</p><p className="small-note">REGISTERED IN RWANDA · RDB</p></Reveal></div><div className="principle-row">{[["01", "Question the ordinary."], ["02", "Make it meaningful."], ["03", "Build together."]].map(([n, title], i) => <Reveal key={n} delay={i * .08}><span className="text-xs text-muted-foreground">{n}</span><h3>{title}</h3><ArrowUpRight size={19} /></Reveal>)}</div></div></section>;
