@@ -442,7 +442,7 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   }
 }
 
-/* Letter-by-letter manifesto reveal with a full-width lime underline sweep. */
+/* Letter-by-letter manifesto reveal, triggered when the belief section first enters view. */
 .philosophy-copy .outline-word {
   position: relative;
   isolation: isolate;
@@ -457,29 +457,11 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   animation: manifesto-letter-arrive .58s cubic-bezier(.2,.8,.2,1) both;
   text-shadow: 0 0 18px color-mix(in srgb, var(--amawi-lime) 32%, transparent);
 }
-.philosophy-copy .outline-word::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -.075em;
-  width: 100%;
-  height: .055em;
-  border-radius: 999px;
-  background: var(--amawi-lime);
-  transform: scaleX(0);
-  transform-origin: left center;
-  animation: manifesto-underline-sweep .72s cubic-bezier(.16,1,.3,1) .82s both;
-}
 @keyframes manifesto-letter-arrive {
   0% { opacity: 0; filter: blur(7px); transform: translate3d(0,.58em,0) rotate(5deg); }
   72% { opacity: 1; filter: blur(0); transform: translate3d(0,-.06em,0) rotate(-1deg); }
   100% { opacity: 1; filter: blur(0); transform: translate3d(0,0,0) rotate(0); text-shadow: 0 0 0 transparent; }
 }
-@keyframes manifesto-underline-sweep {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
 @media (prefers-reduced-motion: reduce) {
   .philosophy-copy .manifesto-letter { opacity: 1; transform: none; filter: none; animation: none; }
-  .philosophy-copy .outline-word::after { transform: scaleX(1); animation: none; }
 }
