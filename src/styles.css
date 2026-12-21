@@ -387,3 +387,20 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   .philosophy-copy p:not(.eyebrow) { font-size: 11px; line-height: 1.6; margin-top: 18px; }
   .philosophy-portrait { min-height: 260px; height: 56svh; }
 }
+
+
+/* Larger portrait presence: the transparent PNG canvas needs a little extra scale. */
+.philosophy-portrait img {
+  width: 132%;
+  height: 120%;
+  max-width: none;
+  object-fit: contain;
+  transform: scale(1.06);
+}
+@media (max-width: 640px) {
+  .philosophy-portrait img {
+    width: 145%;
+    height: 122%;
+    transform: scale(1.04);
+  }
+}
