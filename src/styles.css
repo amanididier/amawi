@@ -220,14 +220,16 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 }
 .hero-word { display: inline-block; }
 .hero-period {
-  display: inline-block;
-  flex: 0 0 auto;
-  width: .205em;
-  height: .205em;
-  margin-left: .015em;
+  display: block;
+  flex: 0 0 .22em;
+  width: .22em;
+  height: .22em;
+  aspect-ratio: 1;
+  margin-left: .025em;
+  position: relative;
+  top: -.115em;
   border-radius: 50%;
   background: #c5f500;
-  transform: translateY(-.025em);
 }
 .hero-statement { margin-top: 42px; color: #fff; font-size: clamp(1rem, 1.65vw, 1.5rem); line-height: 1.4; font-weight: 700; letter-spacing: -.035em; }
 .site-header { position: absolute; inset: 0 0 auto; z-index: 50; color: #fff; border-bottom: 1px solid rgba(255,255,255,.28); background: transparent; }
