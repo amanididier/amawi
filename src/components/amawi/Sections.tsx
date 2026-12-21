@@ -54,7 +54,7 @@ export function Philosophy() {
             </Reveal>
             <Reveal y={12} delay={0.02} duration={0.38}><p>What doesn’t exist yet is where we begin.</p></Reveal>
           </div>
-          <motion.div className="philosophy-portrait" key={showDreams ? "girl" : "boy"} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.32, ease: "easeOut" }}>
+          <motion.div className={`philosophy-portrait ${showDreams ? "dream-portrait" : "boy-portrait"}`} key={showDreams ? "girl" : "boy"} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.32, ease: "easeOut" }}>
             <img src={showDreams ? "/girl-asset.png" : "/boy-asset.png"} decoding="async" fetchPriority="high" alt={showDreams ? "A young woman representing dreams and possibility" : "A young man representing imagination and unrealised possibilities"} />
           </motion.div>
         </div>
