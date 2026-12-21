@@ -377,7 +377,7 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-section::before {
-    animation: am მიwi-camera-arrival 2.8s cubic-bezier(.16, .72, .24, 1) both;
+    animation: amawi-camera-arrival 2.8s cubic-bezier(.16, .72, .24, 1) both;
   }
   .hero-section::after {
     animation: amawi-wind-pass 1.25s cubic-bezier(.18, .7, .25, 1) .28s both;
@@ -396,11 +396,11 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 }
 @media (max-width: 640px) {
   .hero-section::before { transform: scale(1.04); }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-section::before {
-      animation-name: amawi-camera-arrival-mobile;
-      animation-duration: 2.5s;
-    }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .hero-section::before {
+    animation-name: amawi-camera-arrival-mobile;
+    animation-duration: 2.5s;
   }
 }
 @keyframes amawi-camera-arrival-mobile {
