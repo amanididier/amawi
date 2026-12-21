@@ -466,3 +466,60 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 @media (prefers-reduced-motion: reduce) {
   .philosophy-copy .manifesto-letter { opacity: 1; transform: none; filter: none; animation: none; }
 }
+
+/* The first manifesto phrase lands with a soft bounce, then types on with a moving cursor. */
+.philosophy-copy .unreality-word {
+  display: inline-grid;
+  vertical-align: baseline;
+}
+.philosophy-copy .unreality-word .typewriter-measure,
+.philosophy-copy .unreality-word .typewriter-text {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+.philosophy-copy .unreality-word .typewriter-measure {
+  visibility: hidden;
+}
+.philosophy-copy .unreality-word .typewriter-text {
+  display: block;
+  width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  visibility: hidden;
+  border-right: .055em solid transparent;
+}
+.philosophy-copy .unreality-word.unreality-started {
+  animation: unreality-word-bounce .5s cubic-bezier(.2,.85,.25,1.18) both;
+}
+.philosophy-copy .unreality-word .typewriter-text.is-started {
+  visibility: visible;
+  animation:
+    unreality-type 1.36s steps(16, end) .5s forwards,
+    unreality-cursor .72s step-end .5s 4 forwards;
+}
+@keyframes unreality-word-bounce {
+  0% { transform: translateY(0) scale(.94); }
+  58% { transform: translateY(-.13em) scale(1.025); }
+  78% { transform: translateY(.025em) scale(.99); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes unreality-type {
+  from { width: 0; }
+  to { width: 100%; }
+}
+@keyframes unreality-cursor {
+  0%, 49% { border-right-color: var(--amawi-lime); }
+  50%, 100% { border-right-color: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .philosophy-copy .unreality-word.unreality-started,
+  .philosophy-copy .unreality-word .typewriter-text.is-started {
+    animation: none;
+  }
+  .philosophy-copy .unreality-word .typewriter-text.is-started {
+    width: 100%;
+    border-right: 0;
+    visibility: visible;
+  }
+}
+
