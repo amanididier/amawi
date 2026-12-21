@@ -251,3 +251,8 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   .hero-statement { margin-top: 25px; font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-section { background-attachment: scroll; } }
+
+
+/* Restrained Amawi accent for the purpose and vision section. */
+.about-section .section-heading-grid h2 { position: relative; }
+.about-section .section-heading-grid h2::after { content: ""; display: block; width: 42px; height: 4px; margin-top: 22px; background: #c5f500; }
