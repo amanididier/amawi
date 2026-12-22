@@ -443,50 +443,29 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   }
 }
 
-/* Letter-by-letter manifesto reveal, triggered when the belief section first enters view. */
+/* The opening phrase stays still; only the transition and final phrase move. */
 .philosophy-copy .outline-word {
   position: relative;
   isolation: isolate;
   white-space: nowrap;
 }
-.philosophy-copy .manifesto-letter {
-  display: inline-block;
-  white-space: pre;
-  opacity: 0;
-  transform: translate3d(0,.58em,0) rotate(5deg);
-  filter: blur(7px);
-  animation: manifesto-letter-arrive .58s cubic-bezier(.2,.8,.2,1) both;
-  text-shadow: 0 0 18px color-mix(in srgb, var(--amawi-lime) 32%, transparent);
-}
-@keyframes manifesto-letter-arrive {
-  0% { opacity: 0; filter: blur(7px); transform: translate3d(0,.58em,0) rotate(5deg); }
-  72% { opacity: 1; filter: blur(0); transform: translate3d(0,-.06em,0) rotate(-1deg); }
-  100% { opacity: 1; filter: blur(0); transform: translate3d(0,0,0) rotate(0); text-shadow: 0 0 0 transparent; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .philosophy-copy .manifesto-letter { opacity: 1; transform: none; filter: none; animation: none; }
-}
-
-/* The first manifesto phrase lands with a soft bounce, then types on with a moving cursor. */
 .philosophy-copy .unreality-word {
-  display: inline-grid;
+  display: inline-block;
   vertical-align: baseline;
 }
-.philosophy-copy .unreality-word .typewriter-measure,
-.philosophy-copy .unreality-word .typewriter-text {
-  grid-area: 1 / 1;
-  white-space: nowrap;
-}
-.philosophy-copy .unreality-word .typewriter-measure {
-  visibility: hidden;
-}
-.philosophy-copy .unreality-word .typewriter-text {
+.philosophy-copy .manifesto-transition {
   display: block;
-  width: 0;
-  max-width: 100%;
-  overflow: hidden;
-  visibility: hidden;
-  border-right: .055em solid transparent;
+  margin-top: .08em;
+  color: var(--amawi-lime);
+  -webkit-text-stroke: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: .72em;
+  font-weight: 500;
+  letter-spacing: -.06em;
+}
+.philosophy-copy .dream-word {
+  display: block;
+  margin-top: .04em;
 }
 .philosophy-copy .unreality-word.unreality-started {
   animation: unreality-word-bounce .5s cubic-bezier(.2,.85,.25,1.18) both;
