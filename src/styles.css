@@ -987,3 +987,18 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
     height: 48svh;
   }
 }
+
+
+/* Tighten the handoff between the two manifesto beats on phones. */
+@media (max-width: 640px) {
+  .philosophy-belief-section,
+  .philosophy-dreams-section {
+    min-height: 0;
+    padding-block: 18px 10px;
+  }
+  .philosophy-belief-section .philosophy-portrait,
+  .philosophy-dreams-section .philosophy-portrait {
+    min-height: 180px;
+    height: 34svh;
+  }
+}
