@@ -38,8 +38,8 @@ export function Philosophy() {
           <div className="philosophy-copy">
             <Reveal y={18} duration={0.55}>
               <h2>
-                <span className="manifesto-intro">We believe in</span>
-                <span className="outline-word unreality-word">the <span className="unreality-letters" aria-label="unrealities">{["U","N","R","E","A","L","I","T","I","E","S"].map((letter, index) => <span className="voxel-letter" key={index}>{letter}</span>)}</span>.</span>
+                <span className="manifesto-intro">We believe in <span className="unreality-the">the</span></span>
+                <span className="outline-word unreality-word"><span className="unreality-letters" aria-label="unrealities">{["U","N","R","E","A","L","I","T","I","E","S"].map((letter, index) => <span className="voxel-letter" key={index}>{letter}</span>)}</span>.</span>
               </h2>
             </Reveal>
           </div>
