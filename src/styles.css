@@ -443,11 +443,20 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   }
 }
 
-/* The opening phrase stays still; only the transition and final phrase move. */
+/* Each phrase occupies the same visual slot: the ampersand replaces, rather than follows, the first phrase. */
 .philosophy-copy .outline-word {
   position: relative;
   isolation: isolate;
   white-space: nowrap;
+}
+.philosophy-copy .manifesto-stage {
+  display: grid;
+  align-items: center;
+  justify-items: start;
+  min-height: 1.08em;
+}
+.philosophy-copy .manifesto-stage > * {
+  grid-area: 1 / 1;
 }
 .philosophy-copy .unreality-word {
   display: inline-block;
@@ -455,17 +464,18 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 }
 .philosophy-copy .manifesto-transition {
   display: block;
-  margin-top: .08em;
   color: var(--amawi-lime);
   -webkit-text-stroke: 0;
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: .72em;
+  font-size: 1.35em;
   font-weight: 500;
-  letter-spacing: -.06em;
+  line-height: .9;
+  letter-spacing: -.08em;
+  transform-origin: left center;
 }
 .philosophy-copy .dream-word {
   display: block;
-  margin-top: .04em;
+  margin-top: .08em;
 }
 .philosophy-copy .unreality-word.unreality-started {
   animation: unreality-word-bounce .5s cubic-bezier(.2,.85,.25,1.18) both;
