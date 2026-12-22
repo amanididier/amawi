@@ -1002,3 +1002,21 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
     height: 34svh;
   }
 }
+
+
+/* Second manifesto phrase: foreground ampersand and "your", green emphasis on "dreams". */
+.philosophy-dreams-section .manifesto-transition,
+.philosophy-dreams-section .dream-your {
+  color: var(--foreground);
+  -webkit-text-stroke: 0;
+}
+.philosophy-dreams-section .dreams-word {
+  color: var(--amawi-lime);
+  -webkit-text-stroke: 0;
+}
+.amawi-site:not(.dark) .philosophy-dreams-section .dreams-word {
+  color: #4b8500;
+}
+.amawi-site.dark .philosophy-dreams-section .dreams-word {
+  color: var(--amawi-lime);
+}
