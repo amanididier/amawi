@@ -37,8 +37,8 @@ export function Philosophy() {
   const [showDreams, setShowDreams] = useState(false);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    setShowTransition(progress >= 0.42);
-    setShowDreams(progress >= 0.72);
+    setShowTransition(progress >= 0.48);
+    setShowDreams(progress >= 0.66);
   });
 
   return (
@@ -50,10 +50,10 @@ export function Philosophy() {
               <h2>
                 <motion.span className="manifesto-intro" animate={{ opacity: showTransition ? 0 : 1, y: showTransition ? -14 : 0 }} transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}>We believe in</motion.span>
                 <span className="manifesto-stage">
-                  <motion.span className="outline-word unreality-word" animate={{ opacity: showTransition ? 0 : 1, y: showTransition ? -12 : 0, scale: showTransition ? 0.96 : 1 }} transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }} aria-hidden={showTransition}>the unrealities.</motion.span>
+                  <motion.span className="outline-word unreality-word" animate={{ opacity: showTransition ? 0 : 1, y: showTransition ? -12 : 0, scale: showTransition ? 0.96 : 1 }} transition={{ duration: 0.24, ease: "easeOut" }} aria-hidden={showTransition}>the unrealities.</motion.span>
                 </span>
-                {showTransition && <motion.span className="outline-word manifesto-transition" initial={{ opacity: 0, scale: 0.72, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.52, ease: [0.16, 1, 0.3, 1] }}>&amp;</motion.span>}
-                {showTransition && <motion.span className="manifesto-in" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}>in</motion.span>}
+                {showTransition && <span className="outline-word manifesto-transition">&amp;</span>}
+                {showTransition && <span className="manifesto-in">in</span>}
                 {showDreams && <span className="outline-word dream-word" aria-label="your dreams.">your dreams.</span>}
               </h2>
             </Reveal>
