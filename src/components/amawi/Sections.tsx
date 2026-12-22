@@ -33,16 +33,12 @@ export function About() {
 }
 export function Philosophy() {
   const sectionRef = useRef<HTMLElement>(null);
+  const [showTransition, setShowTransition] = useState(false);
   const [showDreams, setShowDreams] = useState(false);
-  const [hasEntered, setHasEntered] = useState(false);
-  const [unrealitiesStarted, setUnrealitiesStarted] = useState(false);
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    if (progress > 0.03) {
-      setHasEntered(true);
-      setUnrealitiesStarted(true);
-    }
-    setShowDreams(progress >= 0.48);
+    setShowTransition(progress >= 0.42);
+    setShowDreams(progress >= 0.58);
   });
 
   return (
@@ -51,7 +47,11 @@ export function Philosophy() {
         <div className={`${wrap} philosophy-layout`}>
           <div className="philosophy-copy">
             <Reveal y={18} duration={0.38}>
-              <h2>We believe in<br /><span className={`outline-word ${showDreams ? "dream-word" : `unreality-word${unrealitiesStarted ? " unreality-started" : ""}`}`} key={showDreams ? "dreams" : "unrealities"} aria-label={showDreams ? "your dreams." : "the unrealities."}>{showDreams ? Array.from("your dreams.").map((letter, index) => <span className={hasEntered ? "manifesto-letter" : undefined} aria-hidden="true" key={`${letter}-${index}`} style={hasEntered ? { animationDelay: `${index * 38}ms` } : undefined}>{letter === " " ? "\u00A0" : letter}</span>) : <><span className="typewriter-measure" aria-hidden="true">the unrealities.</span><span className={`typewriter-text${unrealitiesStarted ? " is-started" : ""}`} aria-hidden="true">the unrealities.</span></>}</span></h2>
+              <h2>We believe in<br />
+                <motion.span className="outline-word unreality-word" animate={{ opacity: showTransition ? 0 : 1, y: showTransition ? -10 : 0 }} transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }} aria-hidden={showTransition}>the unrealities.</motion.span>
+                {showTransition && !showDreams && <motion.span className="outline-word manifesto-transition" initial={{ opacity: 0, y: 14, filter: "blur(5px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}>&amp;</motion.span>}
+                {showDreams && <motion.span className="outline-word dream-word" initial={{ opacity: 0, y: 18, filter: "blur(7px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }} aria-label="your dreams.">your dreams.</motion.span>}
+              </h2>
             </Reveal>
           </div>
           <motion.div className={`philosophy-portrait ${showDreams ? "dream-portrait" : "boy-portrait"}`} key={showDreams ? "girl" : "boy"} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.32, ease: "easeOut" }}>
