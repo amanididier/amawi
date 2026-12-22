@@ -923,3 +923,67 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
     transform: translateY(28px) scale(1.04);
   }
 }
+
+
+/* The manifesto is two ordinary sections: no sticky viewport, scroll timeline, or phrase swapping. */
+.philosophy-belief-section,
+.philosophy-dreams-section {
+  min-height: 100svh;
+  padding-block: clamp(76px, 10vh, 120px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.philosophy-belief-section .philosophy-layout,
+.philosophy-dreams-section .philosophy-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, .85fr);
+  align-items: center;
+  gap: clamp(36px, 7vw, 110px);
+  width: min(1200px, 100% - 96px);
+}
+.philosophy-belief-section .philosophy-copy,
+.philosophy-dreams-section .philosophy-copy {
+  min-width: 0;
+}
+.philosophy-belief-section .philosophy-copy h2,
+.philosophy-dreams-section .philosophy-copy h2 {
+  margin: 0;
+  font-size: clamp(3.5rem, 6.1vw, 5.8rem);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+}
+.philosophy-belief-section .manifesto-intro,
+.philosophy-dreams-section .manifesto-in,
+.philosophy-dreams-section .manifesto-transition,
+.philosophy-belief-section .unreality-word,
+.philosophy-dreams-section .dream-word {
+  display: block;
+}
+.philosophy-belief-section .philosophy-portrait,
+.philosophy-dreams-section .philosophy-portrait {
+  height: min(76svh, 760px);
+  min-height: 360px;
+}
+@media (max-width: 640px) {
+  .philosophy-belief-section,
+  .philosophy-dreams-section {
+    min-height: 100svh;
+    padding-block: 76px;
+  }
+  .philosophy-belief-section .philosophy-layout,
+  .philosophy-dreams-section .philosophy-layout {
+    width: calc(100% - 40px);
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    gap: 12px;
+  }
+  .philosophy-belief-section .philosophy-copy h2,
+  .philosophy-dreams-section .philosophy-copy h2 {
+    font-size: clamp(2.25rem, 8vw, 3.2rem);
+  }
+  .philosophy-belief-section .philosophy-portrait,
+  .philosophy-dreams-section .philosophy-portrait {
+    min-height: 260px;
+    height: 56svh;
+  }
+}
