@@ -1085,3 +1085,15 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 .philosophy-dreams-section .dream-word {
   display: block;
 }
+
+
+/* Move "the" up beside "in", leaving the colourful 3D "unrealities" on its own line. */
+.philosophy-belief-section .manifesto-intro .unreality-the {
+  display: inline;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.philosophy-belief-section .unreality-word {
+  display: block;
+  margin-top: .02em;
+}
