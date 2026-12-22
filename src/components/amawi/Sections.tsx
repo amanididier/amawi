@@ -1,5 +1,4 @@
-import { useRef, useState } from "react";
-import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { useState } from "react";
 import { ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Scan, Layers, Code2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, EMAIL, PHONE, TEL, WHATSAPP } from "./Reveal";
@@ -32,38 +31,40 @@ export function About() {
   return <section id="about" className="section-shell about-section"><div className={wrap}><div className="section-heading-grid"><Reveal><h2>Our Purpose &amp;<br />Company Vision</h2></Reveal><Reveal delay={0.12}><p className="section-description">We’re a technology company in Kigali, turning bold ideas into thoughtful software. Built around people. Driven by possibility.</p><p className="small-note">REGISTERED IN RWANDA · RDB</p></Reveal></div><div className="principle-row">{[["01", "Question the ordinary."], ["02", "Make it meaningful."], ["03", "Build together."]].map(([n, title], i) => <Reveal key={n} delay={i * .08}><span className="text-xs text-muted-foreground">{n}</span><h3>{title}</h3></Reveal>)}</div></div></section>;
 }
 export function Philosophy() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [showTransition, setShowTransition] = useState(false);
-  const [showDreams, setShowDreams] = useState(false);
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
-  useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    setShowTransition(progress >= 0.48);
-    setShowDreams(progress >= 0.66);
-  });
-
   return (
-    <section ref={sectionRef} className="philosophy-section philosophy-scroll-section">
-      <div className="philosophy-sticky">
+    <>
+      <section className="philosophy-section philosophy-belief-section">
         <div className={`${wrap} philosophy-layout`}>
           <div className="philosophy-copy">
-            <Reveal y={18} duration={0.38}>
+            <Reveal y={18} duration={0.55}>
               <h2>
-                <motion.span className="manifesto-intro" animate={{ opacity: showTransition ? 0 : 1, y: showTransition ? -14 : 0 }} transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}>We believe in</motion.span>
-                <span className="manifesto-stage">
-                  <motion.span className="outline-word unreality-word" animate={{ opacity: showTransition ? 0 : 1, y: showTransition ? -12 : 0, scale: showTransition ? 0.96 : 1 }} transition={{ duration: 0.24, ease: "easeOut" }} aria-hidden={showTransition}>the unrealities.</motion.span>
-                </span>
-                {showTransition && <span className="outline-word manifesto-transition">&amp;</span>}
-                {showTransition && <span className="manifesto-in">in</span>}
-                {showDreams && <span className="outline-word dream-word" aria-label="your dreams.">your dreams.</span>}
+                <span className="manifesto-intro">We believe in</span>
+                <span className="outline-word unreality-word">the unrealities.</span>
               </h2>
             </Reveal>
           </div>
-          <motion.div className={`philosophy-portrait ${showDreams ? "dream-portrait" : "boy-portrait"}`} key={showDreams ? "girl" : "boy"} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.32, ease: "easeOut" }}>
-            <img src={showDreams ? "/girl-asset.png" : "/boy-asset.png"} decoding="async" loading="lazy" alt={showDreams ? "A young woman representing dreams and possibility" : "A young man representing imagination and unrealised possibilities"} />
-          </motion.div>
+          <Reveal y={14} duration={0.6} className="philosophy-portrait boy-portrait">
+            <img src="/boy-asset.png" decoding="async" loading="lazy" alt="A young man representing imagination and unrealised possibilities" />
+          </Reveal>
         </div>
-      </div>
-    </section>
+      </section>
+      <section className="philosophy-section philosophy-dreams-section">
+        <div className={`${wrap} philosophy-layout`}>
+          <div className="philosophy-copy">
+            <Reveal y={18} duration={0.55}>
+              <h2>
+                <span className="outline-word manifesto-transition">&amp;</span>
+                <span className="manifesto-in">in</span>
+                <span className="outline-word dream-word">your dreams.</span>
+              </h2>
+            </Reveal>
+          </div>
+          <Reveal y={14} duration={0.6} className="philosophy-portrait dream-portrait">
+            <img src="/girl-asset.png" decoding="async" loading="lazy" alt="A young woman representing dreams and possibility" />
+          </Reveal>
+        </div>
+      </section>
+    </>
   );
 }
 export function Products() {
