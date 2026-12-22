@@ -75,26 +75,30 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
+    // Shared defaults for routes that do not provide more specific page metadata.
+    // Individual content routes should override title, description and social previews.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Amawi | Rwanda-Built Technology & Software Company" },
-      { name: "description", content: "Amawi is a Kigali, Rwanda technology company building thoughtful software products, including Astala live commerce and Ikayi Yange personal finance." },
+      { title: "Amawi | We Bring Your Dreams to Earth" },
+      { name: "description", content: "Amawi is a Rwanda-built technology company turning ambitious ideas into meaningful digital products. We create thoughtful software and technology experiences from Kigali for the world." },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { name: "googlebot", content: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" },
+      { name: "keywords", content: "Amawi, Rwanda technology company, Kigali software company, software development Rwanda, digital products, technology innovation Africa, Astala, Ikayi Yange" },
       { name: "theme-color", content: "#ffffff" },
       { name: "author", content: "Amawi" },
-      { property: "og:title", content: "Amawi | Rwanda-Built Technology & Software Company" },
-      { property: "og:description", content: "A Kigali technology company building thoughtful software products for Rwanda and the world." },
+      { property: "og:title", content: "Amawi | We Bring Your Dreams to Earth" },
+      { property: "og:description", content: "A Rwanda-built technology company turning ambitious ideas into meaningful digital products. Built in Kigali, for the world." },
       { property: "og:url", content: "https://amawi.vercel.app/" },
       { property: "og:site_name", content: "Amawi" },
       { property: "og:locale", content: "en_RW" },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Amawi | Rwanda-Built Technology & Software Company" },
-      { name: "twitter:description", content: "A Kigali technology company building thoughtful software products for Rwanda and the world." },
+      { property: "og:image", content: "https://amawi.vercel.app/amawi-hero-bg.jpeg" },
+      { property: "og:image:alt", content: "Amawi — We bring your dreams to Earth" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Amawi | We Bring Your Dreams to Earth" },
+      { name: "twitter:description", content: "A Rwanda-built technology company turning ambitious ideas into meaningful digital products." },
+      { name: "twitter:image", content: "https://amawi.vercel.app/amawi-hero-bg.jpeg" },
     ],
     links: [
       {
