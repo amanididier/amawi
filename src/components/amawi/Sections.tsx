@@ -54,7 +54,7 @@ export function Philosophy() {
                 </span>
                 {showTransition && <motion.span className="outline-word manifesto-transition" initial={{ opacity: 0, scale: 0.72, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.52, ease: [0.16, 1, 0.3, 1] }}>&amp;</motion.span>}
                 {showTransition && <motion.span className="manifesto-in" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}>in</motion.span>}
-                {showDreams && <motion.span className="outline-word dream-word" initial={{ opacity: 0, y: 22, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }} aria-label="your dreams.">your dreams.</motion.span>}
+                {showDreams && <span className="outline-word dream-word" aria-label="your dreams.">your dreams.</span>}
               </h2>
             </Reveal>
           </div>
