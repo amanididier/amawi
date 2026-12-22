@@ -55,7 +55,7 @@ export function Philosophy() {
             </Reveal>
           </div>
           <motion.div className={`philosophy-portrait ${showDreams ? "dream-portrait" : "boy-portrait"}`} key={showDreams ? "girl" : "boy"} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.32, ease: "easeOut" }}>
-            <img src={showDreams ? "/girl-asset.webp" : "/boy-asset.webp"} decoding="async" loading="lazy" alt={showDreams ? "A young woman representing dreams and possibility" : "A young man representing imagination and unrealised possibilities"} />
+            <img src={showDreams ? "/girl-asset.png" : "/boy-asset.png"} decoding="async" loading="lazy" alt={showDreams ? "A young woman representing dreams and possibility" : "A young man representing imagination and unrealised possibilities"} />
           </motion.div>
         </div>
       </div>
@@ -66,8 +66,8 @@ export function Products() {
   return <section id="products" className="section-shell products-section"><div className={wrap}>
     <Reveal><h2 className="products-heading">Our products</h2></Reveal>
     <div className="product-grid">
-      <Reveal><article className="product-item product-feature-card"><div className="product-stage ikayi-stage"><img className="product-image" src="/ikayi-asset.webp" alt="Ikayi Yange product preview" loading="lazy" decoding="async" /></div><div className="product-info"><div><h3>Ikayi Yange</h3></div></div><p>A simple way to keep track of your money, payments and what you owe.</p></article></Reveal>
-      <Reveal delay={.12}><article className="product-item product-feature-card"><div className="product-stage amamara-stage"><span className="amamara-artwork-headline">Be seen everywhere.</span><img className="product-image" src="/amamara-asset.webp" alt="Amamara marketing product preview" loading="lazy" decoding="async" /></div><div className="product-info"><div><h3>Amamara</h3></div></div><p>Make adverts that attract customers and stay on top of what people say about your business.</p></article></Reveal>
+      <Reveal><article className="product-item product-feature-card"><div className="product-stage ikayi-stage"><img className="product-image" src="/ikayi-asset.png" alt="Ikayi Yange product preview" loading="lazy" decoding="async" /></div><div className="product-info"><div><h3>Ikayi Yange</h3></div></div><p>A simple way to keep track of your money, payments and what you owe.</p></article></Reveal>
+      <Reveal delay={.12}><article className="product-item product-feature-card"><div className="product-stage amamara-stage"><span className="amamara-artwork-headline">Be seen everywhere.</span><img className="product-image" src="/amamara-asset.png" alt="Amamara marketing product preview" loading="lazy" decoding="async" /></div><div className="product-info"><div><h3>Amamara</h3></div></div><p>Make adverts that attract customers and stay on top of what people say about your business.</p></article></Reveal>
     </div>
   </div></section>;
 }
@@ -82,7 +82,7 @@ export function Contact() {
   const info = [[Mail, EMAIL, `mailto:${EMAIL}`], [Phone, PHONE, TEL], [MessageCircle, "WhatsApp", WHATSAPP]] as const;
   return <section id="contact" className="section-shell contact-section"><div className={wrap}>
     <div className="contact-card">
-      <div className="contact-card-image"><img src="/contact-asset.webp" alt="Amawi contact" loading="lazy" decoding="async" /></div>
+      <div className="contact-card-image"><img src="/contact-asset.png" alt="Amawi contact" loading="lazy" decoding="async" /></div>
       <div className="contact-card-content">
         <Reveal><h2>Great things<br />start with<br /><span className="text-muted-foreground">a conversation.</span></h2></Reveal>
         <Reveal delay={.1}>
