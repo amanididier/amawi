@@ -39,7 +39,7 @@ export function Philosophy() {
             <Reveal y={18} duration={0.55}>
               <h2>
                 <span className="manifesto-intro">We believe in</span>
-                <span className="outline-word unreality-word">the unrealities.</span>
+                <span className="outline-word unreality-word">the <span className="unreality-letters" aria-label="unrealities">{["U","N","R","E","A","L","I","T","I","E","S"].map((letter, index) => <span className="voxel-letter" key={index}>{letter}</span>)}</span>.</span>
               </h2>
             </Reveal>
           </div>
@@ -54,8 +54,8 @@ export function Philosophy() {
             <Reveal y={18} duration={0.55}>
               <h2>
                 <span className="outline-word manifesto-transition">&amp;</span>
-                <span className="manifesto-in">in</span>
-                <span className="dream-word"><span className="dream-your">your</span> <span className="dreams-word">dreams.</span></span>
+                <span className="manifesto-second-line"><span className="manifesto-in">in</span><span className="dream-your">your</span></span>
+                <span className="dream-word"><span className="dreams-word">dreams.</span></span>
               </h2>
             </Reveal>
           </div>
