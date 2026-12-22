@@ -896,3 +896,20 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   }
 }
 
+
+/* The second manifesto beat becomes a clean three-line lockup: &, in, your dreams. */
+.philosophy-copy .manifesto-intro,
+.philosophy-copy .manifesto-transition,
+.philosophy-copy .manifesto-in {
+  display: block;
+}
+.philosophy-copy .manifesto-transition {
+  margin-top: .02em;
+}
+.philosophy-copy .manifesto-in {
+  color: var(--foreground);
+  font-size: .72em;
+  line-height: 1;
+  letter-spacing: -.045em;
+  margin-top: .06em;
+}
