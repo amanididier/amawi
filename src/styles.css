@@ -339,7 +339,7 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 
 /* Scroll-held belief statement: the portrait and final phrase change together. */
 .philosophy-scroll-section {
-  min-height: 178svh;
+  min-height: 145svh;
   padding: 0;
   position: relative;
 }
@@ -376,7 +376,7 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   object-position: center bottom;
 }
 @media (max-width: 640px) {
-  .philosophy-scroll-section { min-height: 158svh; }
+  .philosophy-scroll-section { min-height: 132svh; }
   .philosophy-sticky { min-height: 100svh; }
   .philosophy-layout {
     width: calc(100% - 40px);
