@@ -38,7 +38,7 @@ export function Philosophy() {
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
   useMotionValueEvent(scrollYProgress, "change", (progress) => {
     setShowTransition(progress >= 0.42);
-    setShowDreams(progress >= 0.58);
+    setShowDreams(progress >= 0.72);
   });
 
   return (
@@ -48,9 +48,11 @@ export function Philosophy() {
           <div className="philosophy-copy">
             <Reveal y={18} duration={0.38}>
               <h2>We believe in<br />
-                <motion.span className="outline-word unreality-word" animate={{ opacity: showTransition ? 0 : 1, y: showTransition ? -10 : 0 }} transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }} aria-hidden={showTransition}>the unrealities.</motion.span>
-                {showTransition && !showDreams && <motion.span className="outline-word manifesto-transition" initial={{ opacity: 0, y: 14, filter: "blur(5px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}>&amp;</motion.span>}
-                {showDreams && <motion.span className="outline-word dream-word" initial={{ opacity: 0, y: 18, filter: "blur(7px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }} aria-label="your dreams.">your dreams.</motion.span>}
+                <span className="manifesto-stage">
+                  <motion.span className="outline-word unreality-word" animate={{ opacity: showTransition ? 0 : 1, y: showTransition ? -12 : 0, scale: showTransition ? 0.96 : 1 }} transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }} aria-hidden={showTransition}>the unrealities.</motion.span>
+                  {showTransition && <motion.span className="outline-word manifesto-transition" initial={{ opacity: 0, scale: 0.72, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.52, ease: [0.16, 1, 0.3, 1] }}>&amp;</motion.span>}
+                </span>
+                {showDreams && <motion.span className="outline-word dream-word" initial={{ opacity: 0, y: 22, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }} aria-label="your dreams.">your dreams.</motion.span>}
               </h2>
             </Reveal>
           </div>
