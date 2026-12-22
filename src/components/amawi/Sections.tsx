@@ -47,11 +47,13 @@ export function Philosophy() {
         <div className={`${wrap} philosophy-layout`}>
           <div className="philosophy-copy">
             <Reveal y={18} duration={0.38}>
-              <h2>We believe in<br />
+              <h2>
+                <motion.span className="manifesto-intro" animate={{ opacity: showTransition ? 0 : 1, y: showTransition ? -14 : 0 }} transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}>We believe in</motion.span>
                 <span className="manifesto-stage">
                   <motion.span className="outline-word unreality-word" animate={{ opacity: showTransition ? 0 : 1, y: showTransition ? -12 : 0, scale: showTransition ? 0.96 : 1 }} transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }} aria-hidden={showTransition}>the unrealities.</motion.span>
-                  {showTransition && <motion.span className="outline-word manifesto-transition" initial={{ opacity: 0, scale: 0.72, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.52, ease: [0.16, 1, 0.3, 1] }}>&amp;</motion.span>}
                 </span>
+                {showTransition && <motion.span className="outline-word manifesto-transition" initial={{ opacity: 0, scale: 0.72, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.52, ease: [0.16, 1, 0.3, 1] }}>&amp;</motion.span>}
+                {showTransition && <motion.span className="manifesto-in" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}>in</motion.span>}
                 {showDreams && <motion.span className="outline-word dream-word" initial={{ opacity: 0, y: 22, filter: "blur(8px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }} aria-label="your dreams.">your dreams.</motion.span>}
               </h2>
             </Reveal>
