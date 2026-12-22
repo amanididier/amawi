@@ -104,7 +104,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/brand/amawi-logo-light-mode.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/brand/amawi-logo-light-mode.png" },
       { rel: "canonical", href: "https://amawi.vercel.app/" },
-      { rel: "preload", as: "image", href: "/amawi-hero-bg.webp", fetchPriority: "high" },
+      { rel: "preload", as: "image", href: "/amawi-hero-bg.jpeg", fetchPriority: "high" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bagel+Fat+One&family=Shrikhand&family=Playfair+Display:wght@400;500;600&display=swap" },
