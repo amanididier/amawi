@@ -55,7 +55,7 @@ export function Philosophy() {
               <h2>
                 <span className="outline-word manifesto-transition">&amp;</span>
                 <span className="manifesto-in">in</span>
-                <span className="outline-word dream-word">your dreams.</span>
+                <span className="dream-word"><span className="dream-your">your</span> <span className="dreams-word">dreams.</span></span>
               </h2>
             </Reveal>
           </div>
