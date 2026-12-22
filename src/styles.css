@@ -913,3 +913,13 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   letter-spacing: -.045em;
   margin-top: .06em;
 }
+
+/* Phone composition: lift the manifesto slightly and give the final portrait more room below it. */
+@media (max-width: 640px) {
+  .philosophy-copy {
+    transform: translate(-3px, -8px);
+  }
+  .philosophy-portrait.dream-portrait img {
+    transform: translateY(28px) scale(1.04);
+  }
+}
