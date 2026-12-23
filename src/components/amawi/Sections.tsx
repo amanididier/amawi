@@ -71,8 +71,8 @@ export function Products() {
   return <section id="products" className="section-shell products-section"><div className={wrap}>
     <Reveal><h2 className="products-heading">Our products</h2></Reveal>
     <div className="product-grid">
-      <Reveal><article className="product-item product-feature-card"><div className="product-stage ikayi-stage"><img className="product-image" src="/ikayi-asset.png" alt="Ikayi Yange product preview" loading="lazy" decoding="async" /></div><div className="product-info"><div><h3>Ikayi Yange</h3></div></div><p>A simple way to keep track of your money, payments and what you owe.</p></article></Reveal>
-      <Reveal delay={.12}><article className="product-item product-feature-card"><div className="product-stage amamara-stage"><span className="amamara-artwork-headline">Be seen everywhere.</span><img className="product-image" src="/amamara-asset.png" alt="Amamara marketing product preview" loading="lazy" decoding="async" /></div><div className="product-info"><div><h3>Amamara</h3></div></div><p>Make adverts that attract customers and stay on top of what people say about your business.</p></article></Reveal>
+      <Reveal><article className="product-item product-feature-card"><div className="product-stage ikayi-stage"><img className="product-image" src="/ikayi-asset.png" alt="Ikayi Yange product preview" loading="lazy" decoding="async" /></div><div className="product-info"><div><h3>Ikayi Yange</h3></div></div><p>A simple way to keep track of your money, payments and what you owe.</p><a className="product-visit-link" href="https://ikayi-yange.vercel.app/" target="_blank" rel="noreferrer">Visit project <ArrowUpRight size={16} /></a></article></Reveal>
+      <Reveal delay={.12}><article className="product-item product-feature-card"><div className="product-stage amamara-stage"><span className="amamara-artwork-headline">Be seen everywhere.</span><img className="product-image" src="/amamara-asset.png" alt="Amamara marketing product preview" loading="lazy" decoding="async" /></div><div className="product-info"><div><h3>Amamara</h3></div></div><p>Make adverts that attract customers and stay on top of what people say about your business.</p><a className="product-visit-link" href="https://amamara.vercel.app/" target="_blank" rel="noreferrer">Visit project <ArrowUpRight size={16} /></a></article></Reveal>
     </div>
     <Reveal delay={.16}><div className="products-plan-cta"><a href="#contact">Pick a plan that fits <ArrowUpRight size={17} /></a></div></Reveal>
   </div></section>;
@@ -138,7 +138,7 @@ export function Footer() {
         <a href="https://www.instagram.com/ama86366/" target="_blank" rel="noreferrer" aria-label="Visit Amawi on Instagram"><Instagram size={19} strokeWidth={1.6} /></a>
         <a href={`mailto:${EMAIL}`} aria-label="Email Amawi"><Mail size={19} strokeWidth={1.6} /></a>
         <a href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="Message Amawi on WhatsApp"><MessageCircle size={19} strokeWidth={1.6} /></a>
-        <a href="https://x.com/amawiIdidier" target="_blank" rel="noreferrer" aria-label="Visit Amawi on X"><Twitter size={19} strokeWidth={1.6} /></a>
+        <a href="https://x.com/amaniIdidier" target="_blank" rel="noreferrer" aria-label="Visit Amawi on X"><Twitter size={19} strokeWidth={1.6} /></a>
       </div><p className="footer-location"><MapPin size={15} /><span>Gikondo, Kigali, Rwanda</span></p></div>
     </div>
     <div className={`${wrap} footer-bottom`}><span>© 2026 Amawi. All rights reserved.</span><a href="#top">Back to top <ArrowUpRight size={14} /></a></div>
