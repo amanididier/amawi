@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Scan, Layers, Code2 } from "lucide-react";
+import { ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Scan, Layers, Code2, Plus, Instagram, Linkedin, Facebook } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, EMAIL, PHONE, TEL, WHATSAPP } from "./Reveal";
 import { AstalaMockup, IkayiMockup } from "./Mockups";
@@ -74,6 +74,7 @@ export function Products() {
       <Reveal><article className="product-item product-feature-card"><div className="product-stage ikayi-stage"><img className="product-image" src="/ikayi-asset.png" alt="Ikayi Yange product preview" loading="lazy" decoding="async" /></div><div className="product-info"><div><h3>Ikayi Yange</h3></div></div><p>A simple way to keep track of your money, payments and what you owe.</p></article></Reveal>
       <Reveal delay={.12}><article className="product-item product-feature-card"><div className="product-stage amamara-stage"><span className="amamara-artwork-headline">Be seen everywhere.</span><img className="product-image" src="/amamara-asset.png" alt="Amamara marketing product preview" loading="lazy" decoding="async" /></div><div className="product-info"><div><h3>Amamara</h3></div></div><p>Make adverts that attract customers and stay on top of what people say about your business.</p></article></Reveal>
     </div>
+    <Reveal delay={.16}><div className="products-plan-cta"><a href="#contact">Pick a plan that fits <ArrowUpRight size={17} /></a></div></Reveal>
   </div></section>;
 }
 export function Approach() {
@@ -97,6 +98,48 @@ export function Contact() {
     </div>
   </div></section>;
 }
+const FAQS = [
+  ["What does Amawi do?", "Amawi is a technology company in Kigali, Rwanda. We imagine, design and build thoughtful digital products that solve real-world problems."],
+  ["What are you building?", "Our current products include Ikayi Yange, a simple way to track money and payments, and Amamara, a tool to help businesses create adverts and understand customer feedback."],
+  ["Can I work with Amawi?", "Absolutely. Tell us about your idea, business or project through our contact section. We’ll get back to you and explore how we can build something meaningful together."]
+] as const;
+
+export function FAQ() {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  return <section className="faq-section" id="faq" aria-labelledby="faq-title">
+    <div className={`${wrap} faq-inner`}>
+      <Reveal><p className="faq-kicker">A FEW THINGS YOU MIGHT WONDER</p><h2 id="faq-title" className="faq-title">FAQ</h2></Reveal>
+      <div className="faq-list">
+        {FAQS.map(([question, answer], index) => {
+          const isOpen = openIndex === index;
+          return <Reveal key={question} delay={index * .06}>
+            <div className={`faq-item ${isOpen ? "is-open" : ""}`}>
+              <button type="button" className="faq-question" aria-expanded={isOpen} aria-controls={`faq-answer-${index}`} onClick={() => setOpenIndex(isOpen ? null : index)}>
+                <span className="faq-number">0{index + 1}</span><span className="faq-question-text">{question}</span><Plus className="faq-toggle" size={21} strokeWidth={1.5} />
+              </button>
+              <div className="faq-answer-wrap" id={`faq-answer-${index}`} aria-hidden={!isOpen}>
+                <div className="faq-answer-clip"><p>{answer}</p></div>
+              </div>
+            </div>
+          </Reveal>;
+        })}
+      </div>
+    </div>
+  </section>;
+}
+
 export function Footer() {
-  return <footer className="site-footer"><div className={`${wrap} footer-top`}><Logo /><p>We believe in the unrealities.</p><a href="#top" className="text-link">Back to top <ArrowUpRight size={16} /></a></div><div className={`${wrap} footer-bottom`}><span>© 2026 Amawi</span><span>IMAGINED IN RWANDA.</span></div></footer>;
+  return <footer className="site-footer">
+    <div className={`${wrap} footer-main`}>
+      <div className="footer-brand-column"><Logo /><p>We bring your dreams to Earth.</p><span className="footer-origin">IMAGINED IN RWANDA.</span></div>
+      <div className="footer-link-column"><h3>Explore</h3><a href="#contact">Contact us</a><a href="#about">Who we are</a><a href="#products">Our products</a><a href="#approach">Our approach</a></div>
+      <div className="footer-link-column"><h3>Legal</h3><a href="mailto:${EMAIL}?subject=Privacy%20policy%20enquiry">Privacy</a><a href="mailto:${EMAIL}?subject=Terms%20of%20service%20enquiry">Terms of service</a></div>
+      <div className="footer-social-column"><h3>Find us</h3><div className="footer-social-icons" aria-label="Social media">
+        <a href="#contact" aria-label="Instagram — contact Amawi for our profile"><Instagram size={19} strokeWidth={1.6} /></a>
+        <a href="#contact" aria-label="LinkedIn — contact Amawi for our profile"><Linkedin size={19} strokeWidth={1.6} /></a>
+        <a href="#contact" aria-label="Facebook — contact Amawi for our profile"><Facebook size={19} strokeWidth={1.6} /></a>
+      </div><p className="footer-location"><MapPin size={15} />Gikondo, Kigali,<br />Rwanda</p></div>
+    </div>
+    <div className={`${wrap} footer-bottom`}><span>© 2026 Amawi. All rights reserved.</span><a href="#top">Back to top <ArrowUpRight size={14} /></a></div>
+  </footer>;
 }
