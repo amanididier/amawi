@@ -132,8 +132,8 @@ export function Footer() {
   return <footer className="site-footer">
     <div className={`${wrap} footer-main`}>
       <div className="footer-brand-column"><Logo /><p>We bring your dreams to Earth.</p><span className="footer-origin">IMAGINED IN RWANDA.</span></div>
-      <div className="footer-link-column"><h3>Explore</h3><a href="#contact">Contact us</a><a href="#about">Who we are</a><a href="#products">Our products</a><a href="#approach">Our approach</a></div>
-      <div className="footer-link-column"><h3>Legal</h3><a href="mailto:${EMAIL}?subject=Privacy%20policy%20enquiry">Privacy</a><a href="mailto:${EMAIL}?subject=Terms%20of%20service%20enquiry">Terms of service</a></div>
+      <div className="footer-link-column"><h3>Explore</h3><a href="#contact">Contact us</a><a href="#about">Who we are</a><a href="#products">Our products</a><a href="#faq">FAQs</a></div>
+      <div className="footer-link-column"><h3>Legal</h3><a href={`mailto:${EMAIL}?subject=Privacy%20policy%20enquiry`}>Privacy</a><a href={`mailto:${EMAIL}?subject=Terms%20of%20service%20enquiry`}>Terms of service</a></div>
       <div className="footer-social-column"><h3>Find us</h3><div className="footer-social-icons" aria-label="Social media">
         <a href="#contact" aria-label="Instagram — contact Amawi for our profile"><Instagram size={19} strokeWidth={1.6} /></a>
         <a href="#contact" aria-label="LinkedIn — contact Amawi for our profile"><Linkedin size={19} strokeWidth={1.6} /></a>
