@@ -135,10 +135,10 @@ export function Footer() {
       <div className="footer-link-column"><h3>Explore</h3><a href="#contact">Contact us</a><a href="#about">Who we are</a><a href="#products">Our products</a><a href="#faq">FAQs</a></div>
       <div className="footer-link-column"><h3>Legal</h3><a href={`mailto:${EMAIL}?subject=Privacy%20policy%20enquiry`}>Privacy</a><a href={`mailto:${EMAIL}?subject=Terms%20of%20service%20enquiry`}>Terms of service</a></div>
       <div className="footer-social-column"><h3>Find us</h3><div className="footer-social-icons" aria-label="Social media">
-        <a href="#contact" aria-label="Instagram — ask Amawi for its profile"><Instagram size={19} strokeWidth={1.6} /></a>
+        <a href="https://www.instagram.com/ama86366/" target="_blank" rel="noreferrer" aria-label="Visit Amawi on Instagram"><Instagram size={19} strokeWidth={1.6} /></a>
         <a href={`mailto:${EMAIL}`} aria-label="Email Amawi"><Mail size={19} strokeWidth={1.6} /></a>
         <a href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="Message Amawi on WhatsApp"><MessageCircle size={19} strokeWidth={1.6} /></a>
-        <a href="#contact" aria-label="X — ask Amawi for its profile"><Twitter size={19} strokeWidth={1.6} /></a>
+        <a href="https://x.com/amawiIdidier" target="_blank" rel="noreferrer" aria-label="Visit Amawi on X"><Twitter size={19} strokeWidth={1.6} /></a>
       </div><p className="footer-location"><MapPin size={15} /><span>Gikondo, Kigali, Rwanda</span></p></div>
     </div>
     <div className={`${wrap} footer-bottom`}><span>© 2026 Amawi. All rights reserved.</span><a href="#top">Back to top <ArrowUpRight size={14} /></a></div>
