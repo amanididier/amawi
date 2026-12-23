@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Scan, Layers, Code2, Plus, Instagram, Twitter } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Reveal, EMAIL, PHONE, TEL, WHATSAPP } from "./Reveal";
+import { Reveal, EMAIL, EMAIL_CC, PHONE, TEL, WHATSAPP } from "./Reveal";
 import { AstalaMockup, IkayiMockup } from "./Mockups";
 
 const NAV = [["Company", "#about"], ["Products", "#products"], ["Approach", "#approach"]] as const;
@@ -85,7 +85,7 @@ export function Journey() {
   return <section className="journey-section"><div className={wrap}><Reveal><h2>Just getting started.</h2></Reveal><Reveal><div className="journey-line"><span>Founded in Rwanda</span><span>Building Astala & Ikayi Yange</span><span>Open to collaboration <ArrowUpRight size={16} /></span></div></Reveal></div></section>;
 }
 export function Contact() {
-  const info = [[Mail, EMAIL, `mailto:${EMAIL}`], [Phone, PHONE, TEL], [MessageCircle, "WhatsApp", WHATSAPP]] as const;
+  const info = [[Mail, EMAIL, `mailto:${EMAIL}?cc=${EMAIL_CC}`], [Phone, PHONE, TEL], [MessageCircle, "WhatsApp", WHATSAPP]] as const;
   return <section id="contact" className="section-shell contact-section"><div className={wrap}>
     <div className="contact-card">
       <div className="contact-card-image"><img src="/contact-asset.png" alt="Amawi contact" loading="lazy" decoding="async" /></div>
@@ -133,7 +133,7 @@ export function Footer() {
     <div className={`${wrap} footer-main`}>
       <div className="footer-brand-column"><Logo /><p>We bring your dreams to Earth.</p><span className="footer-origin">IMAGINED IN RWANDA.</span></div>
       <div className="footer-link-column"><h3>Explore</h3><a href="#contact">Contact us</a><a href="#about">Who we are</a><a href="#products">Our products</a><a href="#faq">FAQs</a></div>
-      <div className="footer-link-column"><h3>Legal</h3><a href={`mailto:${EMAIL}?subject=Privacy%20policy%20enquiry`}>Privacy</a><a href={`mailto:${EMAIL}?subject=Terms%20of%20service%20enquiry`}>Terms of service</a></div>
+      <div className="footer-link-column"><h3>Legal</h3><a href={`mailto:${EMAIL}?cc=${EMAIL_CC}&subject=Privacy%20policy%20enquiry`}>Privacy</a><a href={`mailto:${EMAIL}?cc=${EMAIL_CC}&subject=Terms%20of%20service%20enquiry`}>Terms of service</a></div>
       <div className="footer-social-column"><h3>Find us</h3><div className="footer-social-icons" aria-label="Social media">
         <a href="https://www.instagram.com/ama86366/" target="_blank" rel="noreferrer" aria-label="Visit Amawi on Instagram"><Instagram size={19} strokeWidth={1.6} /></a>
         <a href={`mailto:${EMAIL}`} aria-label="Email Amawi"><Mail size={19} strokeWidth={1.6} /></a>
