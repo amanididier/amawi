@@ -1331,3 +1331,22 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   .footer-origin { margin-top: 20px; }
   .site-footer .footer-bottom { margin-top: 46px; font-size: 9px; }
 }
+
+
+/* Center the FAQ introduction while keeping its accordion comfortably readable. */
+.faq-inner > div:first-child {
+  text-align: center;
+}
+.faq-kicker {
+  text-align: center;
+}
+.faq-title {
+  text-align: center;
+}
+
+/* Keep the Rwanda origin line on a single row in the footer. */
+.footer-origin {
+  white-space: nowrap;
+  font-size: 8px;
+  letter-spacing: .11em;
+}
