@@ -139,7 +139,7 @@ export function Footer() {
         <a href={`mailto:${EMAIL}`} aria-label="Email Amawi"><Mail size={19} strokeWidth={1.6} /></a>
         <a href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="Message Amawi on WhatsApp"><MessageCircle size={19} strokeWidth={1.6} /></a>
         <a href="#contact" aria-label="X — ask Amawi for its profile"><Twitter size={19} strokeWidth={1.6} /></a>
-      </div><p className="footer-location"><MapPin size={15} /><span>Kigondo, Kigali, Rwanda</span></p></div>
+      </div><p className="footer-location"><MapPin size={15} /><span>Gikondo, Kigali, Rwanda</span></p></div>
     </div>
     <div className={`${wrap} footer-bottom`}><span>© 2026 Amawi. All rights reserved.</span><a href="#top">Back to top <ArrowUpRight size={14} /></a></div>
   </footer>;
