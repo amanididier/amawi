@@ -1350,3 +1350,38 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   font-size: 8px;
   letter-spacing: .11em;
 }
+
+
+/* Compact project links sit directly beneath each product description. */
+.products-section .product-visit-link {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding: 0 23px;
+  border: 1px solid var(--foreground);
+  border-radius: 999px;
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -.02em;
+  text-decoration: none;
+  transition: color .22s ease, background-color .22s ease, transform .3s cubic-bezier(.2,.7,.3,1);
+}
+.products-section .product-visit-link:hover {
+  color: var(--background);
+  background: var(--foreground);
+  transform: translateY(-2px);
+}
+.products-section .product-visit-link svg {
+  transition: transform .22s ease;
+}
+.products-section .product-visit-link:hover svg {
+  transform: translate(2px, -2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .products-section .product-visit-link,
+  .products-section .product-visit-link svg { transition: none !important; }
+}
