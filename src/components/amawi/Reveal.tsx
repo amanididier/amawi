@@ -21,6 +21,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 }
 
 export const EMAIL = "amawi.team@zohomail.com";
+export const EMAIL_CC = "ishimweamanid@gmail.com";
 export const PHONE = "+250 796 919 900";
 export const TEL = "tel:+250796919900";
 export const WHATSAPP = "https://wa.me/250796919900";
