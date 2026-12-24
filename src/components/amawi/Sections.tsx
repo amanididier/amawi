@@ -74,7 +74,6 @@ export function Products() {
       <Reveal><article className="product-item product-feature-card"><div className="product-stage ikayi-stage"><img className="product-image" src="/ikayi-asset.png" alt="Ikayi Yange product preview" loading="lazy" decoding="async" /></div><div className="product-info"><div><h3>Ikayi Yange</h3></div></div><p>A simple way to keep track of your money, payments and what you owe.</p><a className="product-visit-link" href="https://ikayi-yange.vercel.app/" target="_blank" rel="noreferrer">Visit project <ArrowUpRight size={16} /></a></article></Reveal>
       <Reveal delay={.12}><article className="product-item product-feature-card"><div className="product-stage amamara-stage"><span className="amamara-artwork-headline">Be seen everywhere.</span><img className="product-image" src="/amamara-asset.png" alt="Amamara marketing product preview" loading="lazy" decoding="async" /></div><div className="product-info"><div><h3>Amamara</h3></div></div><p>Make adverts that attract customers and stay on top of what people say about your business.</p><a className="product-visit-link" href="https://amamara.vercel.app/" target="_blank" rel="noreferrer">Visit project <ArrowUpRight size={16} /></a></article></Reveal>
     </div>
-    <Reveal delay={.16}><div className="products-plan-cta"><a href="#contact">Pick a plan that fits <ArrowUpRight size={17} /></a></div></Reveal>
   </div></section>;
 }
 export function Approach() {
