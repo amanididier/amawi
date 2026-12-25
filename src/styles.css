@@ -1550,3 +1550,25 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 }
 .philosophy-copy .unreality-word { font-size: 1em; }
 .philosophy-copy .dream-word { color: var(--amawi-lime); }
+
+
+/* Match the unrealities word to the single-colour dreams treatment. */
+.philosophy-belief-section .unreality-word,
+.philosophy-belief-section .unreality-word .voxel-letter {
+  color: var(--amawi-lime);
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 1em;
+  font-weight: 750;
+  letter-spacing: -.065em;
+  line-height: 1.05;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+}
+.amawi-site:not(.dark) .philosophy-belief-section .unreality-word,
+.amawi-site:not(.dark) .philosophy-belief-section .unreality-word .voxel-letter {
+  color: #4b8500;
+}
+.amawi-site.dark .philosophy-belief-section .unreality-word,
+.amawi-site.dark .philosophy-belief-section .unreality-word .voxel-letter {
+  color: var(--amawi-lime);
+}
