@@ -1,10 +1,10 @@
 import { useState } from "react";
-import { ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Scan, Layers, Code2, Plus, Instagram, Twitter } from "lucide-react";
+import { ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Scan, Layers, Code2, Plus, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, EMAIL, EMAIL_CC, PHONE, TEL, WHATSAPP } from "./Reveal";
 import { AstalaMockup, IkayiMockup } from "./Mockups";
 
-const NAV = [["Company", "#about"], ["Products", "#products"], ["Approach", "#approach"]] as const;
+const NAV = [["Company", "#about"], ["Products", "#products"], ["Approach", "#belief"]] as const;
 const wrap = "page-wrap";
 export function Logo() {
   return <a href="#top" className="brand" aria-label="Amawi home"><img src="/brand/amawi-logo-light-mode.png" alt="" width="690" height="434" className="logo-image logo-image-light" /><img src="/brand/amawi-logo-dark-mode.png" alt="" width="690" height="434" className="logo-image logo-image-dark" /><span>amawi</span></a>;
@@ -28,12 +28,12 @@ export function Hero() {
   );
 }
 export function About() {
-  return <section id="about" className="section-shell about-section"><div className={wrap}><div className="section-heading-grid"><Reveal><h2>Our Purpose &amp;<br />Company Vision</h2></Reveal><Reveal delay={0.12}><p className="section-description">We’re a technology company in Kigali, turning bold ideas into thoughtful software. Built around people. Driven by possibility.</p><p className="small-note">REGISTERED IN RWANDA · RDB</p></Reveal></div><div className="principle-row">{[["01", "Question the ordinary."], ["02", "Make it meaningful."], ["03", "Build together."]].map(([n, title], i) => <Reveal key={n} delay={i * .08}><span className="text-xs text-muted-foreground">{n}</span><h3>{title}</h3></Reveal>)}</div></div></section>;
+  return <section id="about" className="section-shell about-section"><div className={wrap}><div className="section-heading-grid"><Reveal><h2>Our Purpose &amp;<br />Company Vision</h2></Reveal><Reveal delay={0.12}><p className="section-description">We’re a technology company in Kigali, turning bold ideas into thoughtful software. Built around people. Driven by possibility.</p><p className="small-note">REGISTERED IN RWANDA · RDB</p></Reveal></div><div className="principle-row">{[["01", "Question the ordinary."], ["02", "Create the solution."], ["03", "Build together."]].map(([n, title], i) => <Reveal key={n} delay={i * .08}><span className="text-xs text-muted-foreground">{n}</span><h3>{title}</h3></Reveal>)}</div></div></section>;
 }
 export function Philosophy() {
   return (
     <>
-      <section className="philosophy-section philosophy-belief-section">
+      <section id="belief" className="philosophy-section philosophy-belief-section">
         <div className={`${wrap} philosophy-layout`}>
           <div className="philosophy-copy">
             <Reveal y={18} duration={0.55}>
@@ -98,8 +98,8 @@ export function Contact() {
   </div></section>;
 }
 const FAQS = [
-  ["What does Amawi do?", "Amawi is a technology company in Kigali, Rwanda. We imagine, design and build thoughtful digital products that solve real-world problems."],
-  ["What are you building?", "Our current products include Ikayi Yange, a simple way to track money and payments, and Amamara, a tool to help businesses create adverts and understand customer feedback."],
+  ["What does Amawi do?", "Amawi is a technology company in Kigali, Rwanda. We design and build thoughtful digital products that solve real-world problems."],
+  ["What are we building?", "Our current products include Ikayi Yange, a simple way to track the amount of those who owe you (debtors) and those you owe (creditors), and Amamara, a tool to help businesses create adverts and understand customer feedback."],
   ["Can I work with Amawi?", "Absolutely. Tell us about your idea, business or project through our contact section. We’ll get back to you and explore how we can build something meaningful together."]
 ] as const;
 
@@ -132,12 +132,12 @@ export function Footer() {
     <div className={`${wrap} footer-main`}>
       <div className="footer-brand-column"><Logo /><p>We bring your dreams to Earth.</p></div>
       <div className="footer-link-column"><h3>Explore</h3><a href="#contact">Contact us</a><a href="#about">Who we are</a><a href="#products">Our products</a><a href="#faq">FAQs</a></div>
-      <div className="footer-link-column"><h3>Legal</h3><a href={`mailto:${EMAIL}?cc=${EMAIL_CC}&subject=Privacy%20policy%20enquiry`}>Privacy</a><a href={`mailto:${EMAIL}?cc=${EMAIL_CC}&subject=Terms%20of%20service%20enquiry`}>Terms of service</a></div>
+      <div className="footer-link-column"><h3>Legal</h3><a href="/legal#privacy">Privacy</a><a href="/legal#terms">Terms of service</a></div>
       <div className="footer-social-column"><h3>Find us</h3><div className="footer-social-icons" aria-label="Social media">
         <a href="https://www.instagram.com/ama86366/" target="_blank" rel="noreferrer" aria-label="Visit Amawi on Instagram"><Instagram size={19} strokeWidth={1.6} /></a>
         <a href={`mailto:${EMAIL}`} aria-label="Email Amawi"><Mail size={19} strokeWidth={1.6} /></a>
         <a href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="Message Amawi on WhatsApp"><MessageCircle size={19} strokeWidth={1.6} /></a>
-        <a href="https://x.com/amaniIdidier" target="_blank" rel="noreferrer" aria-label="Visit Amawi on X"><Twitter size={19} strokeWidth={1.6} /></a>
+        <a href="https://x.com/amaniIdidier" target="_blank" rel="noreferrer" aria-label="Visit Amawi on X"><X size={19} strokeWidth={1.8} /></a>
       </div><p className="footer-location"><MapPin size={15} /><span>Gikondo, Kigali, Rwanda</span></p></div>
     </div>
     <div className={`${wrap} footer-bottom`}><span>© 2026 Amawi. All rights reserved.</span><a href="#top">Back to top <ArrowUpRight size={14} /></a></div>
