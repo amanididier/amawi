@@ -1587,3 +1587,36 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
     height: 60px;
   }
 }
+
+
+/* In dark mode, keep both manifesto highlights exactly the same lime as the Let’s talk button. */
+.amawi-site.dark .philosophy-belief-section .unreality-word,
+.amawi-site.dark .philosophy-belief-section .unreality-word .voxel-letter,
+.amawi-site.dark .philosophy-dreams-section .dreams-word {
+  color: #C5F500;
+}
+
+/* Minimal circular back-to-top control, echoing ChatGPT's round scroll button. */
+.footer-bottom .back-to-top-button {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 9999px;
+  color: var(--foreground);
+  background: var(--background);
+  transition: color .2s ease, background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.footer-bottom .back-to-top-button:hover {
+  color: #101010;
+  background: #C5F500;
+  border-color: #C5F500;
+  transform: translateY(-2px);
+}
+.footer-bottom .back-to-top-button:focus-visible {
+  outline: 2px solid #C5F500;
+  outline-offset: 4px;
+}
