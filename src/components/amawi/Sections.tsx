@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Scan, Layers, Code2, Plus, Instagram } from "lucide-react";
+import { ArrowUpRight, ArrowUp, Menu, X, Mail, Phone, MapPin, MessageCircle, Scan, Layers, Code2, Plus, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, EMAIL, EMAIL_CC, PHONE, TEL, WHATSAPP } from "./Reveal";
 import { AstalaMockup, IkayiMockup } from "./Mockups";
@@ -140,6 +140,6 @@ export function Footer() {
         <a href="https://x.com/amaniIdidier" target="_blank" rel="noreferrer" aria-label="Visit Amawi on X"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68L14.54 10.27 24 22.847h-7.406l-5.8-7.584-6.63 7.584H.48l8.6-9.84L0 1.153h7.594l5.243 6.932zm-1.29 19.48h2.039L6.486 3.25H4.298z" /></svg></a>
       </div><p className="footer-location"><MapPin size={15} /><span>Gikondo, Kigali, Rwanda</span></p></div>
     </div>
-    <div className={`${wrap} footer-bottom`}><span>© 2026 Amawi. All rights reserved.</span><a href="#top">Back to top <ArrowUpRight size={14} /></a></div>
+    <div className={`${wrap} footer-bottom`}><span>© 2026 Amawi. All rights reserved.</span><a href="#top" className="back-to-top-button" aria-label="Back to top" title="Back to top"><ArrowUp size={18} strokeWidth={1.8} /></a></div>
   </footer>;
 }
