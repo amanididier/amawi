@@ -1511,3 +1511,27 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 @media (prefers-reduced-motion: reduce) {
   .site-header { transition: none; }
 }
+
+
+/* Restore Amawi's original lime-green primary navigation CTA over the glass header. */
+.site-header a[href="#contact"] {
+  color: #101010;
+  background: #C5F500;
+  border: 1px solid #C5F500;
+  box-shadow: 0 2px 8px rgba(30, 45, 0, .08);
+}
+.site-header a[href="#contact"]:hover {
+  color: #101010;
+  background: #d6ff24;
+  border-color: #d6ff24;
+}
+.amawi-site.dark .site-header a[href="#contact"] {
+  color: #101010;
+  background: #C5F500;
+  border-color: #C5F500;
+}
+.amawi-site.dark .site-header a[href="#contact"]:hover {
+  color: #101010;
+  background: #d6ff24;
+  border-color: #d6ff24;
+}
