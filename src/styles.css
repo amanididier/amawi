@@ -1535,3 +1535,18 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   background: #d6ff24;
   border-color: #d6ff24;
 }
+
+
+/* Keep the manifesto display words consistent with the Our products heading. */
+.philosophy-copy .dream-word,
+.philosophy-copy .unreality-word {
+  font-family: "Plus Jakarta Sans", Arial, sans-serif;
+  font-size: 1em;
+  font-weight: 750;
+  letter-spacing: -.065em;
+  line-height: 1.05;
+  -webkit-text-stroke: 0;
+  color: var(--amawi-lime);
+}
+.philosophy-copy .unreality-word { font-size: 1em; }
+.philosophy-copy .dream-word { color: var(--amawi-lime); }
