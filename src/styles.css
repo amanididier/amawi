@@ -1572,3 +1572,18 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 .amawi-site.dark .philosophy-belief-section .unreality-word .voxel-letter {
   color: var(--amawi-lime);
 }
+
+
+/* Slightly slimmer glass navigation without changing its layout or feel. */
+.site-header > nav {
+  height: 72px;
+}
+.site-header a[href="#contact"] {
+  min-height: 38px;
+  padding-inline: 16px;
+}
+@media (max-width: 640px) {
+  .site-header > nav {
+    height: 60px;
+  }
+}
