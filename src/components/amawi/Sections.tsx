@@ -137,7 +137,7 @@ export function Footer() {
         <a href="https://www.instagram.com/ama86366/" target="_blank" rel="noreferrer" aria-label="Visit Amawi on Instagram"><Instagram size={19} strokeWidth={1.6} /></a>
         <a href={`mailto:${EMAIL}`} aria-label="Email Amawi"><Mail size={19} strokeWidth={1.6} /></a>
         <a href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="Message Amawi on WhatsApp"><MessageCircle size={19} strokeWidth={1.6} /></a>
-        <a href="https://x.com/amaniIdidier" target="_blank" rel="noreferrer" aria-label="Visit Amawi on X"><X size={19} strokeWidth={1.8} /></a>
+        <a href="https://x.com/amaniIdidier" target="_blank" rel="noreferrer" aria-label="Visit Amawi on X"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68L14.54 10.27 24 22.847h-7.406l-5.8-7.584-6.63 7.584H.48l8.6-9.84L0 1.153h7.594l5.243 6.932zm-1.29 19.48h2.039L6.486 3.25H4.298z" /></svg></a>
       </div><p className="footer-location"><MapPin size={15} /><span>Gikondo, Kigali, Rwanda</span></p></div>
     </div>
     <div className={`${wrap} footer-bottom`}><span>© 2026 Amawi. All rights reserved.</span><a href="#top">Back to top <ArrowUpRight size={14} /></a></div>
