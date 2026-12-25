@@ -1620,3 +1620,63 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   outline: 2px solid #C5F500;
   outline-offset: 4px;
 }
+
+
+/* Give the back-to-top control a tactile, raised 3D button feel. */
+.footer-bottom .back-to-top-button {
+  position: relative;
+  border-width: 1px;
+  border-style: solid;
+  box-shadow:
+    0 4px 0 color-mix(in oklch, var(--foreground) 24%, var(--background)),
+    0 7px 14px color-mix(in oklch, var(--foreground) 13%, transparent),
+    inset 0 1px 0 color-mix(in oklch, white 32%, transparent);
+  transform: translateY(0);
+  transition:
+    color .16s ease,
+    background-color .16s ease,
+    border-color .16s ease,
+    box-shadow .12s ease,
+    transform .12s ease;
+}
+.footer-bottom .back-to-top-button:hover {
+  color: #101010;
+  background: #C5F500;
+  border-color: #C5F500;
+  box-shadow:
+    0 5px 0 #829f00,
+    0 9px 17px color-mix(in oklch, var(--foreground) 17%, transparent),
+    inset 0 1px 0 rgba(255,255,255,.55);
+  transform: translateY(-1px);
+}
+.footer-bottom .back-to-top-button:active {
+  color: #101010;
+  background: #C5F500;
+  border-color: #829f00;
+  box-shadow:
+    0 1px 0 #829f00,
+    0 2px 5px color-mix(in oklch, var(--foreground) 12%, transparent),
+    inset 0 2px 4px rgba(0,0,0,.16);
+  transform: translateY(3px) scale(.97);
+}
+.amawi-site.dark .footer-bottom .back-to-top-button {
+  box-shadow:
+    0 4px 0 rgba(0,0,0,.72),
+    0 7px 15px rgba(0,0,0,.34),
+    inset 0 1px 0 rgba(255,255,255,.12);
+}
+.amawi-site.dark .footer-bottom .back-to-top-button:hover {
+  box-shadow:
+    0 5px 0 #829f00,
+    0 9px 17px rgba(0,0,0,.38),
+    inset 0 1px 0 rgba(255,255,255,.55);
+}
+.amawi-site.dark .footer-bottom .back-to-top-button:active {
+  box-shadow:
+    0 1px 0 #829f00,
+    0 2px 5px rgba(0,0,0,.3),
+    inset 0 2px 4px rgba(0,0,0,.16);
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-bottom .back-to-top-button { transition: none; }
+}
