@@ -24,7 +24,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Index() {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
   useEffect(() => {
     try { const saved = localStorage.getItem("amawi-theme"); if (saved === "light" || saved === "dark") setTheme(saved); } catch { /* Storage is optional. */ }
   }, []);
