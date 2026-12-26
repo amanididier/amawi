@@ -31,7 +31,7 @@ export function Nav() {
         <button type="button" className="amapay-nav-button hidden md:inline-flex" onClick={openAmaPay}>{payNowLabel}</button>
         <Button variant="ghost" size="icon" className="md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button>
       </nav>
-      {open && <nav aria-label="Mobile" className="page-wrap mobile-nav">{[...NAV, ["Contact", "#contact"]].map(([name, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{name}</a>)}<button type="button" className="amapay-nav-button" onClick={openAmaPay}>{language === "en" ? "Pay Now" : "Ishyura ubu"} <ArrowUpRight size={15} /></button></nav>}
+      {open && <nav aria-label="Mobile" className="page-wrap mobile-nav">{[...NAV, ["Contact", "#contact"]].map(([name, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{name}</a>)}<button type="button" className="amapay-nav-button" onClick={openAmaPay}>{payNowLabel}</button></nav>}
     </header>
     {languageOpen && <div className="amapay-language-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setLanguageOpen(false); }}>
       <section className="amapay-language-dialog" role="dialog" aria-modal="true" aria-labelledby="amapay-language-title">
