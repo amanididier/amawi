@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { ArrowUpRight, ArrowUp, Menu, X, Mail, Phone, MapPin, MessageCircle, Scan, Layers, Code2, Plus, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, EMAIL, EMAIL_CC, PHONE, TEL, WHATSAPP } from "./Reveal";
@@ -11,7 +12,41 @@ export function Logo() {
 }
 export function Nav() {
   const [open, setOpen] = useState(false);
-  return <header className="site-header"><nav className={`${wrap} flex h-20 items-center justify-between`} aria-label="Main"><Logo /><div className="hidden items-center gap-8 md:flex">{NAV.map(([name, href]) => <a className="nav-link" key={href} href={href}>{name}</a>)}</div><Button asChild variant="outline" className="hidden rounded-sm md:inline-flex"><a href="#contact">Let’s talk</a></Button><Button variant="ghost" size="icon" className="md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button></nav>{open && <nav aria-label="Mobile" className="page-wrap mobile-nav">{[...NAV, ["Contact", "#contact"]].map(([name, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{name}</a>)}</nav>}</header>;
+  const [languageOpen, setLanguageOpen] = useState(false);
+  const [language, setLanguage] = useState<"en" | "rw">("en");
+  const navigate = useNavigate();
+  const openAmaPay = () => { setOpen(false); setLanguageOpen(true); };
+  const continueToAmaPay = () => {
+    try { localStorage.setItem("amawi-language", language); } catch { /* Storage is optional. */ }
+    setLanguageOpen(false);
+    navigate({ to: "/ama-pay", search: { lang: language } });
+  };
+  return <>
+    <header className="site-header">
+      <nav className={`${wrap} flex h-20 items-center justify-between`} aria-label="Main">
+        <Logo />
+        <div className="hidden items-center gap-8 md:flex">{NAV.map(([name, href]) => <a className="nav-link" key={href} href={href}>{name}</a>)}</div>
+        <button type="button" className="amapay-nav-button hidden md:inline-flex" onClick={openAmaPay}>Pay Now <ArrowUpRight size={15} /></button>
+        <Button variant="ghost" size="icon" className="md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button>
+      </nav>
+      {open && <nav aria-label="Mobile" className="page-wrap mobile-nav">{[...NAV, ["Contact", "#contact"]].map(([name, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{name}</a>)}<button type="button" className="amapay-nav-button" onClick={openAmaPay}>Pay Now <ArrowUpRight size={15} /></button></nav>}
+    </header>
+    {languageOpen && <div className="amapay-language-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setLanguageOpen(false); }}>
+      <section className="amapay-language-dialog" role="dialog" aria-modal="true" aria-labelledby="amapay-language-title">
+        <button type="button" className="amapay-dialog-close" aria-label="Close language selection" onClick={() => setLanguageOpen(false)}><X size={18} /></button>
+        <span className="amapay-dialog-mark">A</span>
+        <p className="amapay-dialog-eyebrow">WELCOME TO AMA PAY</p>
+        <h2 id="amapay-language-title">Choose your language.</h2>
+        <p className="amapay-dialog-description">Select the language you’d like to use for your payment experience.</p>
+        <div className="amapay-language-toggle" role="group" aria-label="Choose language">
+          <button type="button" className={language === "en" ? "is-active" : ""} aria-pressed={language === "en"} onClick={() => setLanguage("en")}><span>EN</span><span>English</span></button>
+          <button type="button" className={language === "rw" ? "is-active" : ""} aria-pressed={language === "rw"} onClick={() => setLanguage("rw")}><span>RW</span><span>Kinyarwanda</span></button>
+        </div>
+        <button type="button" className="amapay-continue-button" onClick={continueToAmaPay}>{language === "en" ? "Continue" : "Komeza"} <ArrowUpRight size={17} /></button>
+        <p className="amapay-dialog-footnote">You can change this later.</p>
+      </section>
+    </div>}
+  </>;
 }
 export function Hero() {
   return (
