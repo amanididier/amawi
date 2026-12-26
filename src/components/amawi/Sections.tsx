@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal, EMAIL, EMAIL_CC, PHONE, TEL, WHATSAPP } from "./Reveal";
 import { AstalaMockup, IkayiMockup } from "./Mockups";
 
-const NAV = [["Company", "#about"], ["Products", "#products"], ["Approach", "#belief"]] as const;
+const NAV = [["Company", "#about"], ["Products", "#products"], ["Contacts", "#contact"]] as const;
 const wrap = "page-wrap";
 export function Logo() {
   return <a href="/" className="brand" aria-label="Amawi home"><img src="/brand/amawi-logo-light-mode.png" alt="" width="690" height="434" className="logo-image logo-image-light" /><img src="/brand/amawi-logo-dark-mode.png" alt="" width="690" height="434" className="logo-image logo-image-dark" /><span>amawi</span></a>;
@@ -31,7 +31,7 @@ export function Nav() {
         <button type="button" className="amapay-nav-button hidden md:inline-flex" onClick={openAmaPay}>{payNowLabel}</button>
         <Button variant="ghost" size="icon" className="md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button>
       </nav>
-      {open && <nav aria-label="Mobile" className="page-wrap mobile-nav">{[...NAV, ["Contact", "#contact"]].map(([name, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{name}</a>)}<button type="button" className="amapay-nav-button" onClick={openAmaPay}>{payNowLabel}</button></nav>}
+      {open && <nav aria-label="Mobile" className="page-wrap mobile-nav">{NAV.map(([name, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{name}</a>)}<button type="button" className="amapay-nav-button" onClick={openAmaPay}>{payNowLabel}</button></nav>}
     </header>
     {languageOpen && <div className="amapay-language-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setLanguageOpen(false); }}>
       <section className="amapay-language-dialog" role="dialog" aria-modal="true" aria-labelledby="amapay-language-title">
