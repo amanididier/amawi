@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { ArrowUpRight, ArrowUp, Menu, X, Mail, Phone, MapPin, MessageCircle, Scan, Layers, Code2, Plus, Instagram } from "lucide-react";
+import { ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Scan, Layers, Code2, Plus, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal, EMAIL, EMAIL_CC, PHONE, TEL, WHATSAPP } from "./Reveal";
 import { AstalaMockup, IkayiMockup } from "./Mockups";
@@ -8,7 +8,7 @@ import { AstalaMockup, IkayiMockup } from "./Mockups";
 const NAV = [["Company", "#about"], ["Products", "#products"], ["Approach", "#belief"]] as const;
 const wrap = "page-wrap";
 export function Logo() {
-  return <a href="#top" className="brand" aria-label="Amawi home"><img src="/brand/amawi-logo-light-mode.png" alt="" width="690" height="434" className="logo-image logo-image-light" /><img src="/brand/amawi-logo-dark-mode.png" alt="" width="690" height="434" className="logo-image logo-image-dark" /><span>amawi</span></a>;
+  return <a href="/" className="brand" aria-label="Amawi home"><img src="/brand/amawi-logo-light-mode.png" alt="" width="690" height="434" className="logo-image logo-image-light" /><img src="/brand/amawi-logo-dark-mode.png" alt="" width="690" height="434" className="logo-image logo-image-dark" /><span>amawi</span></a>;
 }
 export function Nav() {
   const [open, setOpen] = useState(false);
@@ -27,7 +27,7 @@ export function Nav() {
       <nav className={`${wrap} flex h-20 items-center justify-between`} aria-label="Main">
         <Logo />
         <div className="hidden items-center gap-8 md:flex">{NAV.map(([name, href]) => <a className="nav-link" key={href} href={href}>{name}</a>)}</div>
-        <button type="button" className="amapay-nav-button hidden md:inline-flex" onClick={openAmaPay}>{language === "en" ? "Pay Now" : "Ishyura ubu"} <ArrowUpRight size={15} /></button>
+        <button type="button" className="amapay-nav-button hidden md:inline-flex" onClick={openAmaPay}>{language === "en" ? "Pay Now" : "Ishyura ubu"}</button>
         <Button variant="ghost" size="icon" className="md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</Button>
       </nav>
       {open && <nav aria-label="Mobile" className="page-wrap mobile-nav">{[...NAV, ["Contact", "#contact"]].map(([name, href]) => <a key={href} href={href} onClick={() => setOpen(false)}>{name}</a>)}<button type="button" className="amapay-nav-button" onClick={openAmaPay}>{language === "en" ? "Pay Now" : "Ishyura ubu"} <ArrowUpRight size={15} /></button></nav>}
@@ -176,6 +176,6 @@ export function Footer() {
         <a href="https://x.com/amaniIdidier" target="_blank" rel="noreferrer" aria-label="Visit Amawi on X"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.901 1.153h3.68L14.54 10.27 24 22.847h-7.406l-5.8-7.584-6.63 7.584H.48l8.6-9.84L0 1.153h7.594l5.243 6.932zm-1.29 19.48h2.039L6.486 3.25H4.298z" /></svg></a>
       </div><p className="footer-location"><MapPin size={15} /><span>Gikondo, Kigali, Rwanda</span></p></div>
     </div>
-    <div className={`${wrap} footer-bottom`}><span>© 2026 Amawi. All rights reserved.</span><a href="#top" className="back-to-top-button" aria-label="Back to top" title="Back to top"><ArrowUp size={18} strokeWidth={1.8} /></a></div>
+    <div className={`${wrap} footer-bottom`}><span>© 2026 Amawi. All rights reserved.</span></div>
   </footer>;
 }
