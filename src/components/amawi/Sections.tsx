@@ -17,7 +17,7 @@ export function Nav() {
   const navigate = useNavigate();
   useEffect(() => { try { setLanguage(localStorage.getItem("amawi-language") === "rw" ? "rw" : "en"); } catch { /* Storage is optional. */ } }, []);
   const openAmaPay = () => { setOpen(false); setLanguageOpen(true); };
-  const payNowLabel = <span className="amapay-label-window" aria-label={language === "en" ? "Pay Now" : "Kwishyura"}><span className={`amapay-label-track ${language === "rw" ? "is-kinyarwanda" : ""}`}><span>Pay Now</span><span>Kwishyura</span></span></span>;
+  const payNowLabel = <span className="amapay-label-window" aria-label={language === "en" ? "Pay Now" : "Kwishyura"}><span className={`amapay-label-track ${language === "rw" ? "is-kinyarwanda" : ""}`}><span>Pay Now</span><span>Kwishyura</span><span>Pay Now</span><span>Kwishyura</span></span></span>;
   const continueToAmaPay = () => {
     try { localStorage.setItem("amawi-language", language); } catch { /* Storage is optional. */ }
     setLanguageOpen(false);
