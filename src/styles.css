@@ -239,8 +239,6 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 .site-header .brand .logo-image { filter: brightness(0) invert(1); }
 .site-header .nav-link { font-size: 14px; font-weight: 500; }
 .site-header .nav-link:hover { color: rgba(255,255,255,.72); }
-.site-header a[href="#contact"] { min-height: 42px; padding: 0 18px; color: #111; background: #fff; border: 0; font-weight: 700; }
-.site-header a[href="#contact"]:hover { background: rgba(255,255,255,.88); }
 .site-header button { color: #fff; }
 .mobile-nav { background: rgba(12,35,52,.94); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(16px); }
 .mobile-nav a { color: #fff; }
@@ -269,12 +267,6 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   height: 2px; background: var(--amawi-lime); transition: right .22s ease;
 }
 .nav-link:hover::after, .nav-link:focus-visible::after { right: 0; }
-.site-header a[href="#contact"] {
-  background: var(--amawi-lime); color: #101010; border: 1px solid var(--amawi-lime);
-  transition: background-color .2s ease, color .2s ease, transform .2s ease;
-}
-.site-header a[href="#contact"]:hover { background: #d6ff24; color: #101010; transform: translateY(-1px); }
-
 /* Purpose section: a single lime rule anchors the headline; content remains monochrome. */
 .about-section .section-heading-grid h2::after {
   width: 48px; height: 4px; margin-top: 24px; background: var(--amawi-lime);
@@ -332,7 +324,7 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   outline: 2px solid var(--amawi-lime); outline-offset: 3px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .nav-link::after, .site-header a[href="#contact"], .principle-row > div,
+  .nav-link::after, .principle-row > div,
   .principle-row > div > svg, .product-info > svg, .approach-grid > div { transition: none; }
 }
 
@@ -1404,7 +1396,6 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 .site-header button { color: #fff; }
 .site-header .brand .logo-image { filter: brightness(0) invert(1); }
 .site-header .nav-link:hover { color: rgba(255,255,255,.72); }
-.site-header a[href="#contact"] { color: #101010; }
 .site-header .mobile-nav { background: rgba(12,35,52,.98); }
 
 
@@ -1463,14 +1454,6 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 .site-header .nav-link:hover {
   color: #17231e;
 }
-.site-header a[href="#contact"] {
-  color: #17231e;
-  border-color: rgba(23, 35, 30, .28);
-  background: rgba(255, 255, 255, .34);
-}
-.site-header a[href="#contact"]:hover {
-  background: rgba(255, 255, 255, .72);
-}
 .site-header .mobile-nav {
   background: rgba(248, 250, 249, .82);
   -webkit-backdrop-filter: saturate(180%) blur(24px);
@@ -1485,10 +1468,7 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 .amawi-site.dark .site-header .brand,
 .amawi-site.dark .site-header .nav-link,
 .amawi-site.dark .site-header button,
-.amawi-site.dark .site-header a[href="#contact"] {
-  color: #f5f7f5;
-}
-.amawi-site.dark .site-header .nav-link {
+.amawi-site.dark .amawi-site.dark .site-header .nav-link {
   color: rgba(245, 247, 245, .78);
 }
 .amawi-site.dark .site-header .nav-link:hover {
@@ -1497,14 +1477,7 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 .amawi-site.dark .site-header .brand .logo-image {
   filter: brightness(0) invert(1);
 }
-.amawi-site.dark .site-header a[href="#contact"] {
-  border-color: rgba(255, 255, 255, .3);
-  background: rgba(255, 255, 255, .08);
-}
-.amawi-site.dark .site-header a[href="#contact"]:hover {
-  background: rgba(255, 255, 255, .16);
-}
-.amawi-site.dark .site-header .mobile-nav {
+.amawi-site.dark .amawi-site.dark .amawi-site.dark .site-header .mobile-nav {
   background: rgba(20, 24, 23, .82);
   border-top-color: rgba(255, 255, 255, .12);
 }
@@ -1514,30 +1487,7 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 
 
 /* Restore Amawi's original lime-green primary navigation CTA over the glass header. */
-.site-header a[href="#contact"] {
-  color: #101010;
-  background: #C5F500;
-  border: 1px solid #C5F500;
-  box-shadow: 0 2px 8px rgba(30, 45, 0, .08);
-}
-.site-header a[href="#contact"]:hover {
-  color: #101010;
-  background: #d6ff24;
-  border-color: #d6ff24;
-}
-.amawi-site.dark .site-header a[href="#contact"] {
-  color: #101010;
-  background: #C5F500;
-  border-color: #C5F500;
-}
-.amawi-site.dark .site-header a[href="#contact"]:hover {
-  color: #101010;
-  background: #d6ff24;
-  border-color: #d6ff24;
-}
-
-
-/* Keep the manifesto display words consistent with the Our products heading. */
+.amawi-site.dark .amawi-site.dark /* Keep the manifesto display words consistent with the Our products heading. */
 .philosophy-copy .dream-word,
 .philosophy-copy .unreality-word {
   font-family: "Plus Jakarta Sans", Arial, sans-serif;
@@ -1577,10 +1527,6 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 /* Slightly slimmer glass navigation without changing its layout or feel. */
 .site-header > nav {
   height: 72px;
-}
-.site-header a[href="#contact"] {
-  min-height: 38px;
-  padding-inline: 16px;
 }
 @media (max-width: 640px) {
   .site-header > nav {
