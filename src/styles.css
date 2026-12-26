@@ -1881,13 +1881,12 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   display: flex;
   flex-direction: column;
   width: 100%;
-  animation: amapay-slot-loop 2.8s cubic-bezier(.65,0,.35,1) infinite;
+  animation: amapay-slot-loop 5.2s linear infinite;
   will-change: transform;
 }
 @keyframes amapay-slot-loop {
-  0%, 12% { transform: translateY(0); }
-  42%, 58% { transform: translateY(-100%); }
-  88%, 100% { transform: translateY(0); }
+  from { transform: translateY(0); }
+  to { transform: translateY(-200%); }
 }
 .amapay-label-track > span {
   display: flex;
@@ -1899,9 +1898,8 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
 }
 .amapay-label-track.is-kinyarwanda { animation-name: amapay-slot-loop-rw; }
 @keyframes amapay-slot-loop-rw {
-  0%, 12% { transform: translateY(-100%); }
-  42%, 58% { transform: translateY(0); }
-  88%, 100% { transform: translateY(-100%); }
+  from { transform: translateY(-100%); }
+  to { transform: translateY(-300%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .amapay-label-track { animation: none; }
