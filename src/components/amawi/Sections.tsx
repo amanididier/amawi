@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Reveal, EMAIL, EMAIL_CC, PHONE, TEL, WHATSAPP } from "./Reveal";
 import { AstalaMockup, IkayiMockup } from "./Mockups";
 
-const NAV = [["Company", "#about"], ["Products", "#products"], ["Contacts", "#contact"]] as const;
+const NAV = [["Company", "#about"], ["Products", "#products"], ["Contact us", "#contact"]] as const;
 const wrap = "page-wrap";
 export function Logo() {
   return <a href="/" className="brand" aria-label="Amawi home"><img src="/brand/amawi-logo-light-mode.png" alt="" width="690" height="434" className="logo-image logo-image-light" /><img src="/brand/amawi-logo-dark-mode.png" alt="" width="690" height="434" className="logo-image logo-image-dark" /><span>amawi</span></a>;
