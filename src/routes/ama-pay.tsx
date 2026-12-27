@@ -63,7 +63,11 @@ function AmaPayPage() {
   return <div className="amawi-site amapay-page min-h-screen font-sans antialiased" lang={language}>
     <style>{`
       .amapay-page { min-height:100vh; background:var(--background); color:var(--foreground); }
-      .amapay-header { height:76px; display:flex; align-items:center; justify-content:flex-end; border-bottom:1px solid var(--border); }
+      .amapay-header { height:76px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); }
+      .amapay-header .brand { font-size:26px; font-weight:750; }
+      .amapay-header .brand img { width:36px; height:25px; object-fit:contain; }
+      .amapay-language-dialog .brand { display:inline-flex; margin-bottom:28px; font-size:22px; font-weight:750; }
+      .amapay-language-dialog .brand img { width:38px; height:27px; object-fit:contain; }
       .amapay-back { display:inline-flex; align-items:center; gap:8px; color:var(--muted-foreground); font-size:13px; text-decoration:none; }
       .amapay-back:hover { color:var(--foreground); }
       .amapay-main { max-width:1080px; padding-top:clamp(66px,9vw,112px); padding-bottom:100px; }
@@ -107,6 +111,7 @@ function AmaPayPage() {
       @media(prefers-reduced-motion:reduce) { .amapay-page .product-visit-link,.amapay-page .product-visit-link svg { transition:none !important; } }
     `}</style>
     <header className="amapay-header page-wrap">
+      <Logo />
       <div className="flex items-center gap-4">
         <div className="amapay-language-control" role="group" aria-label={t.language}>
           <button type="button" className={language === "en" ? "is-active" : ""} aria-pressed={language === "en"} onClick={() => changeLanguage("en")}>EN</button>
