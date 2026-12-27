@@ -44,7 +44,7 @@ export function Nav() {
     {languageOpen && <div className="amapay-language-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) setLanguageOpen(false); }}>
       <section className="amapay-language-dialog" role="dialog" aria-modal="true" aria-labelledby="amapay-language-title">
         <button type="button" className="amapay-dialog-close" aria-label="Close language selection" onClick={() => setLanguageOpen(false)}><X size={18} /></button>
-        <span className="amapay-dialog-mark">A</span>
+        <Logo />
         <h2 id="amapay-language-title">{language === "en" ? "Choose your language." : "Hitamo ururimi."}</h2>
         <p className="amapay-dialog-description">{language === "en" ? "Select the language you’d like to use for your payment experience." : "Hitamo ururimi wifuza gukoresha mu gihe wishyura."}</p>
         <div className="amapay-language-toggle" role="group" aria-label="Choose language">
