@@ -1860,3 +1860,29 @@ h2 { font-size: 52px; font-weight: 400; line-height: 1.12; }
   .amapay-label-track { animation: none; }
   .amapay-label-track.is-kinyarwanda { transform: translateY(-100%); }
 }
+
+
+/* Use the light glass treatment only while the dark theme is over the hero. */
+.amawi-site.dark .site-header.is-over-hero {
+  background: rgba(248, 250, 249, .62);
+  border-bottom-color: rgba(255, 255, 255, .58);
+  box-shadow: 0 8px 30px rgba(18, 34, 29, .07);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+}
+.amawi-site.dark .site-header.is-over-hero .brand,
+.amawi-site.dark .site-header.is-over-hero .nav-link,
+.amawi-site.dark .site-header.is-over-hero button {
+  color: #17231e;
+}
+.amawi-site.dark .site-header.is-over-hero .nav-link { color: rgba(23, 35, 30, .76); }
+.amawi-site.dark .site-header.is-over-hero .nav-link:hover { color: #17231e; }
+.amawi-site.dark .site-header.is-over-hero .brand .logo-image { filter: none; }
+.amawi-site.dark .site-header.is-over-hero .logo-image-light { display: block; }
+.amawi-site.dark .site-header.is-over-hero .logo-image-dark { display: none; }
+.amawi-site.dark .site-header.is-over-hero .mobile-nav {
+  background: rgba(248, 250, 249, .82);
+  border-top: 1px solid rgba(255, 255, 255, .45);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+}
