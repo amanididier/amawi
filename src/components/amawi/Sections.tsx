@@ -13,9 +13,17 @@ export function Logo() {
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [language, setLanguage] = useState<"en" | "rw">("en");
   const navigate = useNavigate();
   useEffect(() => { try { setLanguage(localStorage.getItem("amawi-language") === "rw" ? "rw" : "en"); } catch { /* Storage is optional. */ } }, []);
+  useEffect(() => {
+    const updateHeader = () => setPastHero(window.scrollY >= window.innerHeight - 80);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    window.addEventListener("resize", updateHeader);
+    return () => { window.removeEventListener("scroll", updateHeader); window.removeEventListener("resize", updateHeader); };
+  }, []);
   const openAmaPay = () => { setOpen(false); setLanguageOpen(true); };
   const payNowLabel = <span className="amapay-label-window" aria-label={language === "en" ? "Pay Now" : "Kwishyura"}><span className={`amapay-label-track ${language === "rw" ? "is-kinyarwanda" : ""}`}><span>Pay Now</span><span>Kwishyura</span><span>Pay Now</span><span>Kwishyura</span></span></span>;
   const continueToAmaPay = () => {
@@ -24,7 +32,7 @@ export function Nav() {
     navigate({ to: "/ama-pay", search: { lang: language } });
   };
   return <>
-    <header className="site-header">
+    <header className={`site-header ${pastHero ? "is-below-hero" : "is-over-hero"}`}>
       <nav className={`${wrap} flex h-20 items-center justify-between`} aria-label="Main">
         <Logo />
         <div className="hidden items-center gap-8 md:flex">{NAV.map(([name, href]) => <a className="nav-link" key={href} href={href}>{name}</a>)}</div>
@@ -41,7 +49,7 @@ export function Nav() {
         <p className="amapay-dialog-description">{language === "en" ? "Select the language you’d like to use for your payment experience." : "Hitamo ururimi wifuza gukoresha mu gihe wishyura."}</p>
         <div className="amapay-language-toggle" role="group" aria-label="Choose language">
           <button type="button" className={language === "en" ? "is-active" : ""} aria-pressed={language === "en"} onClick={() => setLanguage("en")}><span>EN</span><span>English</span></button>
-          <button type="button" className={language === "rw" ? "is-active" : ""} aria-pressed={language === "rw"} onClick={() => setLanguage("rw")}><span>RW</span><span>Kinyarwanda</span></button>
+          <button type="button" className={language === "rw" ? "is-active" : ""} aria-pressed={language === "rw"} onClick={() => setLanguage("rw")}><span>RW</span><span>Ikinyarwanda</span></button>
         </div>
         <button type="button" className="amapay-continue-button" onClick={continueToAmaPay}>{language === "en" ? "Continue" : "Komeza"}</button>
       </section>
