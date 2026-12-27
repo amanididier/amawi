@@ -74,13 +74,12 @@ function AmaPayPage() {
       .amapay-products-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; margin-bottom:20px; }
       .amapay-products-heading h2 { color:var(--muted-foreground); font-size:10px; font-weight:750; letter-spacing:.15em; }
       .amapay-products-heading span { color:var(--muted-foreground); font-size:11px; }
-      .amapay-product-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; align-items:start; }
+      .amapay-product-grid { display:grid; width:min(100%,1040px); margin-inline:auto; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; align-items:start; }
       .amapay-product-card { display:flex; min-width:0; flex-direction:column; }
-      .amapay-page .product-stage { width:100%; aspect-ratio:1.22 / 1; height:auto; padding:28px; border:1px solid var(--border); border-radius:32px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-      .amapay-page .ikayi-stage { background:#C5F500; }
-      .amapay-page .amamara-stage { position:relative; background:#C5F500; }
-      .amapay-page .product-image { width:100%; height:100%; object-fit:contain; }
-      .amapay-page .amamara-stage .product-image { width:112%; height:112%; max-width:none; object-position:center bottom; padding:76px 0 4px; }
+      .amapay-page .product-stage { position:relative; width:100%; aspect-ratio:1.22 / 1; height:auto; padding:0; border:0; border-radius:32px; background:#eef2ed; display:flex; align-items:center; justify-content:center; overflow:hidden; isolation:isolate; }
+      .amapay-page .ikayi-stage,.amapay-page .amamara-stage { background:#eef2ed; }
+      .amapay-page .product-image { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+      .amapay-page .amamara-stage .product-image { width:112%; height:112%; max-width:none; object-fit:contain; object-position:center bottom; padding:76px 0 4px; }
       .amapay-page .amamara-artwork-headline { position:absolute; z-index:2; top:clamp(46px,5.2vw,56px); left:0; right:0; padding-inline:18px; color:#202820; text-align:center; font-family:"Playfair Display",Georgia,serif; font-size:clamp(19px,2.25vw,29px); font-weight:500; line-height:1.15; letter-spacing:-.035em; pointer-events:none; }
       .amapay-page .product-info { display:flex; justify-content:space-between; align-items:center; margin-top:22px; }
       .amapay-page .product-info h3 { margin-top:0; font-size:clamp(1.55rem,2.5vw,2rem); font-weight:400; letter-spacing:-.05em; }
